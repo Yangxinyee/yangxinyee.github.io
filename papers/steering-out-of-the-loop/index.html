@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steering Out of the Loop: Weight-Space Programming Audit | arXiv 2026</title>
+    <meta name="description" content="An AI agent&#x27;s 0.016% weight edit lifted Qwen3.5-0.8B on MATH-500; thinking off recovers 93% of the gain. A beyond-reach test tells released from added ability.">
+    <link rel="canonical" href="https://yangxinyee.github.io/papers/steering-out-of-the-loop/">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="stylesheet" href="../../css/paper.css?v=1">
+    <meta name="citation_title" content="Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?">
+    <meta name="citation_author" content="Xinye Yang">
+    <meta name="citation_author" content="Yuli Wang">
+    <meta name="citation_author" content="Harrison Bai">
+    <meta name="citation_publication_date" content="2026/11/26">
+    <meta name="citation_journal_title" content="arXiv">
+    <meta name="citation_doi" content="10.48550/arXiv.2611.38097">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.38097">
+    <meta name="citation_abstract_html_url" content="https://yangxinyee.github.io/papers/steering-out-of-the-loop/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?",
+      "name": "Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?",
+      "url": "https://yangxinyee.github.io/papers/steering-out-of-the-loop/",
+      "sameAs": [
+        "https://doi.org/10.48550/arXiv.2611.38097",
+        "https://arxiv.org/abs/2611.38097",
+        "https://www.alphaxiv.org/abs/2611.38097"
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.48550/arXiv.2611.38097"
+      },
+      "datePublished": "2026-11-26",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Xinye Yang",
+          "url": "https://yangxinyee.github.io/",
+          "sameAs": "https://orcid.org/0009-0004-3143-4263"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuli Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Harrison Bai"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "arXiv"
+      },
+      "abstract": "Accuracy gains in reasoning can come from releasing ability a model already has or from adding problems it can newly solve; for the headline edit of weight-space programming, we find mostly release. For looping reasoning models, we introduce the beyond-reach test: it estimates the unedited model's empirical reach under eight decoding fixes and reads correct answers beyond that reach against decoding-only references, fine-tunes on the model's own answers and a distilled positive control. In the audited edit, an AI agent changed 0.016% of Qwen3.5-0.8B's weights, raising MATH-500 accuracy by a reported 40.2 points. Disabling thinking alone recovers 93% of the gain we reproduce, and nearly all of the edit's correct answers on always-looping problems lie within the decoding reach, as do the controls'. Matched on finished samples, the unedited model with thinking off solves more problems beyond reach than the edit on MATH-500 and GSM8K. The test detects distillation on GSM8K but only bounds additions on MATH-500 and MMLU-Pro math. What the edit keeps is single-sample reliability, which voting over thinking-off samples at no more tokens matches or exceeds on MATH-500 and GSM8K. Before crediting a weight edit with new reasoning ability, count its correct answers beyond the decoding reach.",
+      "description": "An AI agent edited 0.016% of Qwen3.5-0.8B's weights and lifted MATH-500 accuracy from 7.9% to 48.1%. This audit finds the gain is mostly released, not added, reasoning ability: turning thinking off, with no weight change, recovers 93% of the reproduced gain (7.6% to 51.7%), because the small model loops to its token limit on 93% of MATH-500 answers. The paper introduces the beyond-reach test to tell released ability from added ability.",
+      "keywords": "weight-space programming, reasoning models, decoding, looping, Qwen3.5, MATH-500, GSM8K, evaluation, released vs added ability",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isBasedOn": {
+        "@type": "CreativeWork",
+        "name": "Sparks of Weight-Space Programming",
+        "url": "https://rikiyat.github.io/blog/weight-space-programming/"
+      },
+      "workExample": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "steering-out-of-the-loop",
+          "codeRepository": "https://github.com/Yangxinyee/steering-out-of-the-loop"
+        },
+        {
+          "@type": "Dataset",
+          "name": "steering-out-of-the-loop-generations",
+          "url": "https://huggingface.co/datasets/yangxinye/steering-out-of-the-loop-generations"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is weight-space programming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An approach in which an AI agent edits a model's weights directly, here with a forward-pass tool and no gradients. The audited edit, published by Takehi et al. (2026), changed 0.016% of Qwen3.5-0.8B's weights and was reported to raise MATH-500 accuracy from 7.9% to 48.1%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Did the edit add new reasoning ability?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly not. Turning thinking off, with no weight change, recovers 93% of the reproduced MATH-500 gain, nearly all of the edit's correct answers on always-looping problems lie within the unedited model's decoding reach, and matched on finished samples the unedited model with thinking off solves more problems beyond that reach than the edit on MATH-500 and GSM8K."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the beyond-reach test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A test for looping reasoning models. It estimates the problems the unedited model can solve under eight decoding fixes (its decoding reach) and counts an intervention's correct answers beyond that reach, read against references that only decode, fine-tunes on the model's own answers, and a distilled positive control."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do small reasoning models score low on math benchmarks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often because they do not finish. Qwen3.5-0.8B runs to its 32,768-token limit on 93% of MATH-500 answers, repeating itself until it is cut off, so any change that ends these loops raises accuracy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the code and data available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Prompts, per-problem outputs, analysis code and a CPU reproduction of every table, number and figure are at github.com/Yangxinyee/steering-out-of-the-loop (MIT); the raw generations are on Hugging Face at yangxinye/steering-out-of-the-loop-generations."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+<main class="paper">
+    <nav class="crumbs"><a href="../../">Xinye Yang</a> / <a href="../../#publications">Publications</a></nav>
+    <header>
+        <div class="badges"><span class="badge">arXiv 2026</span><span class="badge">Preprint</span><span class="badge">Open source</span></div>
+        <h1>Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?</h1>
+        <p class="authors"><strong>Xinye Yang</strong>, Yuli Wang, Harrison Bai</p>
+        <p class="venue">arXiv preprint arXiv:2611.38097 (2026) · DOI: <a href="https://doi.org/10.48550/arXiv.2611.38097" target="_blank" rel="noreferrer">10.48550/arXiv.2611.38097</a></p>
+        <div class="links"><a class="btn" href="https://doi.org/10.48550/arXiv.2611.38097" target="_blank" rel="noreferrer">Paper (DOI)</a><a class="btn" href="https://arxiv.org/pdf/2611.38097" target="_blank" rel="noreferrer">PDF</a><a class="btn" href="https://github.com/Yangxinyee/steering-out-of-the-loop" target="_blank" rel="noreferrer">Code</a><a class="btn" href="https://huggingface.co/datasets/yangxinye/steering-out-of-the-loop-generations" target="_blank" rel="noreferrer">Raw generations (Hugging Face)</a><a class="btn" href="https://arxiv.org/abs/2611.38097" target="_blank" rel="noreferrer">arXiv abstract</a><a class="btn" href="https://www.alphaxiv.org/abs/2611.38097" target="_blank" rel="noreferrer">alphaXiv</a><a class="btn btn-quiet" href="#cite">Cite</a></div>
+    </header>
+
+    <section>
+        <h2>TL;DR</h2>
+        <p class="tldr">An AI agent edited 0.016% of Qwen3.5-0.8B&#x27;s weights and lifted MATH-500 accuracy from 7.9% to 48.1%. This audit finds the gain is mostly released, not added, reasoning ability: turning thinking off, with no weight change, recovers 93% of the reproduced gain (7.6% to 51.7%), because the small model loops to its token limit on 93% of MATH-500 answers. The paper introduces the beyond-reach test to tell released ability from added ability.</p>
+        <p class="tldr-zh" lang="zh-CN">中文简介：一个 AI 智能体只改动了 Qwen3.5-0.8B 0.016% 的权重，就把 MATH-500 准确率从 7.9% 提到 48.1%。本文审计发现，这主要是&quot;释放&quot;了模型原有的能力，而不是&quot;新增&quot;推理能力：不改权重、只关闭思考模式，就能恢复复现增益的 93%（7.6% 到 51.7%），因为这个小模型在 93% 的 MATH-500 题上会反复循环直到用完 token。文章提出&quot;超出可达范围&quot;检验（beyond-reach test），用来区分释放的能力和新增的能力。</p>
+    </section>
+
+    <section>
+        <h2>Key points</h2>
+        <ul><li>The audited edit, by an AI agent with a forward-pass tool and no gradients, changed 64 columns in each of two MLP output matrices of Qwen3.5-0.8B (0.016% of its weights) and was reported to raise MATH-500 accuracy from 7.9% to 48.1% (Takehi et al., 2026).</li><li>Qwen3.5-0.8B runs to its 32,768-token limit on 93% of MATH-500 answers, so any change that ends such loops raises accuracy whether or not it adds ability.</li><li>The beyond-reach test pools the unedited model&#x27;s decoding reach under eight decoding fixes and counts correct answers beyond it against two decoding-only references, fine-tunes on the model&#x27;s own answers, and a distilled 0.8B positive control.</li><li>Thinking off, with no weight change, recovers 93% of the reproduced MATH-500 gain (7.6% to 51.7%).</li><li>On always-looping problems, 97.7% (MATH-500) and 99.3% (GSM8K) of the edit&#x27;s correct answers lie within the decoding reach; matched on finished samples, the unedited model with thinking off solves more problems beyond reach than the edit on MATH-500 and GSM8K.</li><li>What the edit keeps is single-sample reliability (3.1 to 9.3 points over the best decoding fix), which voting over thinking-off samples at no more tokens matches or exceeds on MATH-500 and GSM8K.</li><li>In medicine (MedQA), the edit&#x27;s gain over a temperature change is +1.5 points [-0.04, 3.2].</li></ul>
+    </section>
+
+    <section>
+        <h2>Abstract</h2>
+        <p>Accuracy gains in reasoning can come from releasing ability a model already has or from adding problems it can newly solve; for the headline edit of weight-space programming, we find mostly release. For looping reasoning models, we introduce the beyond-reach test: it estimates the unedited model&#x27;s empirical reach under eight decoding fixes and reads correct answers beyond that reach against decoding-only references, fine-tunes on the model&#x27;s own answers and a distilled positive control. In the audited edit, an AI agent changed 0.016% of Qwen3.5-0.8B&#x27;s weights, raising MATH-500 accuracy by a reported 40.2 points. Disabling thinking alone recovers 93% of the gain we reproduce, and nearly all of the edit&#x27;s correct answers on always-looping problems lie within the decoding reach, as do the controls&#x27;. Matched on finished samples, the unedited model with thinking off solves more problems beyond reach than the edit on MATH-500 and GSM8K. The test detects distillation on GSM8K but only bounds additions on MATH-500 and MMLU-Pro math. What the edit keeps is single-sample reliability, which voting over thinking-off samples at no more tokens matches or exceeds on MATH-500 and GSM8K. Before crediting a weight edit with new reasoning ability, count its correct answers beyond the decoding reach.</p>
+        <p class="note">License: CC BY 4.0 (arXiv).</p>
+    </section>
+
+    <section id="cite">
+        <h2>Citation</h2>
+        <p>Xinye Yang, Yuli Wang, Harrison Bai. Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability? arXiv preprint arXiv:2611.38097 (2026). https://doi.org/10.48550/arXiv.2611.38097</p>
+        <pre><code>@article{yang2026steering,
+  title   = {Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?},
+  author  = {Yang, Xinye and Wang, Yuli and Bai, Harrison},
+  journal = {arXiv preprint arXiv:2611.38097},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2611.38097}
+}</code></pre>
+    </section>
+
+    <section>
+        <h2>FAQ</h2>
+        <details><summary>What is weight-space programming?</summary><p>An approach in which an AI agent edits a model&#x27;s weights directly, here with a forward-pass tool and no gradients. The audited edit, published by Takehi et al. (2026), changed 0.016% of Qwen3.5-0.8B&#x27;s weights and was reported to raise MATH-500 accuracy from 7.9% to 48.1%.</p></details><details><summary>Did the edit add new reasoning ability?</summary><p>Mostly not. Turning thinking off, with no weight change, recovers 93% of the reproduced MATH-500 gain, nearly all of the edit&#x27;s correct answers on always-looping problems lie within the unedited model&#x27;s decoding reach, and matched on finished samples the unedited model with thinking off solves more problems beyond that reach than the edit on MATH-500 and GSM8K.</p></details><details><summary>What is the beyond-reach test?</summary><p>A test for looping reasoning models. It estimates the problems the unedited model can solve under eight decoding fixes (its decoding reach) and counts an intervention&#x27;s correct answers beyond that reach, read against references that only decode, fine-tunes on the model&#x27;s own answers, and a distilled positive control.</p></details><details><summary>Why do small reasoning models score low on math benchmarks?</summary><p>Often because they do not finish. Qwen3.5-0.8B runs to its 32,768-token limit on 93% of MATH-500 answers, repeating itself until it is cut off, so any change that ends these loops raises accuracy.</p></details><details><summary>Is the code and data available?</summary><p>Yes. Prompts, per-problem outputs, analysis code and a CPU reproduction of every table, number and figure are at github.com/Yangxinyee/steering-out-of-the-loop (MIT); the raw generations are on Hugging Face at yangxinye/steering-out-of-the-loop-generations.</p></details>
+    </section>
+
+    <section>
+        <h2>Related</h2>
+        <ul><li><a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noreferrer">Sparks of Weight-Space Programming</a> (Takehi, Teoh, Zhang and Khattab, 2026), the work audited here</li><li><a href="../ehr2trace/">EHR2Trace</a>, another paper by the same authors, on auditable data infrastructure for patient world models and clinical agents</li><li><a href="../../blog/context-engineering-ai-agents/">Context Engineering for AI Agents</a> (blog)</li></ul>
+    </section>
+
+    <footer>
+        <p><a href="../../">Xinye Yang (Charlie)</a> · <a href="https://orcid.org/0009-0004-3143-4263" target="_blank" rel="noreferrer">ORCID</a> · <a href="https://scholar.google.com/citations?user=xEgmvx4AAAAJ" target="_blank" rel="noreferrer">Google Scholar</a> · <a href="https://github.com/Yangxinyee" target="_blank" rel="noreferrer">GitHub</a></p>
+    </footer>
+</main>
+</body>
+</html>
