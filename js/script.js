@@ -43,11 +43,20 @@ document.addEventListener('DOMContentLoaded', () => {
         ['Understanding the brain with attention', '/papers/transformers-brain-sciences-survey/'],
         ['Optimization of CNN for Diagnosis on Lung Disease', '/papers/lung-disease-cnn/'],
         ['EHR2Trace', '/papers/ehr2trace/'],
-        ['Post-Cryoablation Biopsy', '/papers/breast-cryoablation-radiomics-reports/']
+        ['Post-Cryoablation Biopsy', '/papers/breast-cryoablation-radiomics-reports/'],
+        ['Steering Out of the Loop', '/papers/steering-out-of-the-loop/']
     ];
 
     // Recent papers not yet indexed by Google Scholar; skipped automatically once Scholar lists the same title.
     const manualPublications = [
+        {
+            title: 'Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?',
+            authors: 'X Yang, Y Wang, H Bai',
+            venue: 'arXiv preprint arXiv:2611.38097',
+            year: '2026',
+            citations: 0,
+            link: 'https://arxiv.org/abs/2611.38097'
+        },
         {
             title: 'Exploratory Evaluation of Radiology Report Embeddings and Mammographic Radiomics for Post-Cryoablation Biopsy and Biopsy-Proven Ipsilateral Breast Tumor Recurrence',
             authors: 'S Dubey, N Collins, X Yang, I Akinseye, Z Jiao, S Collins, C Boutros, RC Ward',
