@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Short venue labels for the publication badges; unmatched venues fall back to their first segment.
     const venueBadges = [
+        [/Internet of Things Journal/i, 'IEEE IoT J'],
         [/Connected Health/i, 'CHASE'],
         [/Smart Health/i, 'Smart Health'],
         [/medRxiv/i, 'medRxiv'],
@@ -44,11 +45,20 @@ document.addEventListener('DOMContentLoaded', () => {
         ['Optimization of CNN for Diagnosis on Lung Disease', '/papers/lung-disease-cnn/'],
         ['EHR2Trace', '/papers/ehr2trace/'],
         ['Post-Cryoablation Biopsy', '/papers/breast-cryoablation-radiomics-reports/'],
-        ['Steering Out of the Loop', '/papers/steering-out-of-the-loop/']
+        ['Steering Out of the Loop', '/papers/steering-out-of-the-loop/'],
+        ['SAFE-T: A Survey and Framework', '/papers/safe-t-trustworthy-healthcare-ai-agents/']
     ];
 
     // Recent papers not yet indexed by Google Scholar; skipped automatically once Scholar lists the same title.
     const manualPublications = [
+        {
+            title: 'SAFE-T: A Survey and Framework for Trustworthy Healthcare AI Agents in the Internet of Medical Things',
+            authors: 'X Yang, Y Shen, Y Wen, J Zhang, Y Zhang, Y Wang, Z Zhu, H Guo, Y Ren, Z Jiao, X Wang, S Mao',
+            venue: 'IEEE Internet of Things Journal',
+            year: '2026',
+            citations: 0,
+            link: 'https://doi.org/10.1109/JIOT.2026.3756010'
+        },
         {
             title: 'Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?',
             authors: 'X Yang, Y Wang, H Bai',
