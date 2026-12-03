@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFE-T: Trustworthy Healthcare AI Agents Survey | IEEE IoT J 2026</title>
+    <meta name="description" content="SAFE-T is a survey and framework for trustworthy healthcare AI agents in the Internet of Medical Things, built on an evidence map of 226 agent studies.">
+    <link rel="canonical" href="https://yangxinyee.github.io/papers/safe-t-trustworthy-healthcare-ai-agents/">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="stylesheet" href="../../css/paper.css?v=1">
+    <meta name="citation_title" content="SAFE-T: A Survey and Framework for Trustworthy Healthcare AI Agents in the Internet of Medical Things">
+    <meta name="citation_author" content="Xinye Yang">
+    <meta name="citation_author" content="Yitong Shen">
+    <meta name="citation_author" content="Yizhu Wen">
+    <meta name="citation_author" content="Jingzhe Zhang">
+    <meta name="citation_author" content="Yumeng Zhang">
+    <meta name="citation_author" content="Yiting Wang">
+    <meta name="citation_author" content="Zhuangdi Zhu">
+    <meta name="citation_author" content="Hanqing Guo">
+    <meta name="citation_author" content="Yili Ren">
+    <meta name="citation_author" content="Zhicheng Jiao">
+    <meta name="citation_author" content="Xuyu Wang">
+    <meta name="citation_author" content="Shiwen Mao">
+    <meta name="citation_publication_date" content="2026/12/02">
+    <meta name="citation_journal_title" content="IEEE Internet of Things Journal">
+    <meta name="citation_issn" content="2327-4662">
+    <meta name="citation_publisher" content="IEEE">
+    <meta name="citation_doi" content="10.1109/JIOT.2026.3756010">
+    <meta name="citation_abstract_html_url" content="https://yangxinyee.github.io/papers/safe-t-trustworthy-healthcare-ai-agents/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "SAFE-T: A Survey and Framework for Trustworthy Healthcare AI Agents in the Internet of Medical Things",
+      "name": "SAFE-T: A Survey and Framework for Trustworthy Healthcare AI Agents in the Internet of Medical Things",
+      "url": "https://yangxinyee.github.io/papers/safe-t-trustworthy-healthcare-ai-agents/",
+      "sameAs": [
+        "https://doi.org/10.1109/JIOT.2026.3756010",
+        "https://ieeexplore.ieee.org/document/11820631"
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1109/JIOT.2026.3756010"
+      },
+      "datePublished": "2026-12-02",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Xinye Yang",
+          "url": "https://yangxinyee.github.io/",
+          "sameAs": "https://orcid.org/0009-0004-3143-4263"
+        },
+        {
+          "@type": "Person",
+          "name": "Yitong Shen"
+        },
+        {
+          "@type": "Person",
+          "name": "Yizhu Wen"
+        },
+        {
+          "@type": "Person",
+          "name": "Jingzhe Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yumeng Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yiting Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhuangdi Zhu"
+        },
+        {
+          "@type": "Person",
+          "name": "Hanqing Guo"
+        },
+        {
+          "@type": "Person",
+          "name": "Yili Ren"
+        },
+        {
+          "@type": "Person",
+          "name": "Zhicheng Jiao"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuyu Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Shiwen Mao"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "IEEE Internet of Things Journal",
+        "issn": "2327-4662"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IEEE"
+      },
+      "description": "SAFE-T treats the trustworthiness of a healthcare AI agent as a property of the whole system, not of the model alone: device faults, stale evidence, excessive permissions and incomplete handoffs can change clinical decisions even when the agent answers medical questions correctly. The survey organizes trustworthiness into five dimensions (Security and Privacy, Accountability and Auditability, Fairness, Explainability, Technology Integrity), maps the evidence from 226 agent studies, and turns the gaps it finds into deployment requirements and a research agenda.",
+      "keywords": "trustworthy AI, healthcare AI agents, Internet of Medical Things, IoMT, LLM agents, survey, accountability, security and privacy, fairness, explainability",
+      "funding": {
+        "@type": "Grant",
+        "identifier": "CCF-2551964",
+        "funder": {
+          "@type": "Organization",
+          "name": "National Science Foundation"
+        }
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does SAFE-T stand for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The five trustworthiness dimensions the framework uses: Security and Privacy, Accountability and Auditability, Fairness, Explainability, and Technology Integrity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is trustworthiness a system property for healthcare AI agents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the agent's output depends on more than the language model: device data, retrieved evidence, memory, tool permissions and handoffs to clinicians. A faulty device reading, stale evidence or an over-broad tool permission can change a clinical decision even when the model answers medical questions accurately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many studies does the survey cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Its evidence map is a source-linked matrix of 226 healthcare AI agent studies, coded four times and audited against an archived database search."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the main gaps in current evaluations of healthcare AI agents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evaluations mostly use general medical data and offline settings; no study directly evaluates accountability at the input, memory or tool components of an agent; and none combines Internet of Medical Things fault testing with live use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the paper published?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the IEEE Internet of Things Journal (2026), DOI 10.1109/JIOT.2026.3756010, available as Early Access on IEEE Xplore."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+<main class="paper">
+    <nav class="crumbs"><a href="../../">Xinye Yang</a> / <a href="../../#publications">Publications</a></nav>
+    <header>
+        <div class="badges"><span class="badge">IEEE IoT J 2026</span><span class="badge">Journal</span><span class="badge">Survey</span></div>
+        <h1>SAFE-T: A Survey and Framework for Trustworthy Healthcare AI Agents in the Internet of Medical Things</h1>
+        <p class="authors"><strong>Xinye Yang</strong>, Yitong Shen, Yizhu Wen, Jingzhe Zhang, Yumeng Zhang, Yiting Wang, Zhuangdi Zhu, Hanqing Guo, Yili Ren, Zhicheng Jiao, Xuyu Wang, Shiwen Mao</p>
+        <p class="venue"><em>IEEE Internet of Things Journal</em> (2026), Early Access · DOI: <a href="https://doi.org/10.1109/JIOT.2026.3756010" target="_blank" rel="noreferrer">10.1109/JIOT.2026.3756010</a></p>
+        <div class="links"><a class="btn" href="https://doi.org/10.1109/JIOT.2026.3756010" target="_blank" rel="noreferrer">Paper (DOI)</a><a class="btn" href="https://ieeexplore.ieee.org/document/11820631" target="_blank" rel="noreferrer">IEEE Xplore</a><a class="btn btn-quiet" href="#cite">Cite</a></div>
+    </header>
+
+    <section>
+        <h2>TL;DR</h2>
+        <p class="tldr">SAFE-T treats the trustworthiness of a healthcare AI agent as a property of the whole system, not of the model alone: device faults, stale evidence, excessive permissions and incomplete handoffs can change clinical decisions even when the agent answers medical questions correctly. The survey organizes trustworthiness into five dimensions (Security and Privacy, Accountability and Auditability, Fairness, Explainability, Technology Integrity), maps the evidence from 226 agent studies, and turns the gaps it finds into deployment requirements and a research agenda.</p>
+        <p class="tldr-zh" lang="zh-CN">中文简介：SAFE-T 是一篇关于物联网医疗场景下可信医疗 AI 智能体的综述与框架。它把可信性看作整个系统的属性，而不只是模型本身：设备故障、过时的证据、过大的权限和不完整的交接，都可能在智能体答对医学问题的情况下改变临床决策。文章把可信性分为五个维度（安全与隐私、问责与可审计、公平、可解释、技术完整性），基于 226 项智能体研究建立证据图谱，并把发现的空白转成部署要求和研究议程。</p>
+    </section>
+
+    <section>
+        <h2>Key points</h2>
+        <ul><li>SAFE-T stands for five dimensions of trustworthiness: Security and Privacy, Accountability and Auditability, Fairness, Explainability, and Technology Integrity.</li><li>Healthcare AI agents combine language models with memory, retrieval, tools, electronic health records and Internet of Medical Things (IoMT) data streams, so trustworthiness has to hold across every handoff between devices, agent components and clinicians.</li><li>The evidence base is a source-linked matrix of 226 healthcare agent studies, coded four times and audited against an archived database search.</li><li>Gaps found in the evidence map: evaluations mostly use general medical data and offline settings; no study directly evaluates accountability at the input, memory or tool components; none combines IoMT fault testing with live use.</li><li>SAFE-T specifies the evidence each agent configuration needs before its outputs reach care, before its authority is widened, and while it is in use.</li><li>Research agenda: evidence coverage, memory and provenance, tool authority, dynamic evaluation and monitoring, fairness in connected care, and resource-aware deployment.</li></ul>
+    </section>
+
+    <section>
+        <h2>Summary</h2>
+        <p>Healthcare AI agents connect a language model to memory, retrieval, tools, electronic health records and streams from medical devices. This survey argues that whether such an agent can be trusted depends on the whole chain, not only on how well the model answers medical questions. SAFE-T gives a shared vocabulary for that chain (five dimensions, plus properties that must hold at every handoff between devices, agent components and clinicians), a coded evidence map of 226 agent studies showing where current evaluations stop short, and a set of requirements for what evidence a configuration needs before it is used in care, before it is given more authority, and while it runs.</p>
+        <p class="note">This summary is written for this page. The full article is available from IEEE Xplore.</p>
+    </section>
+
+    <section id="cite">
+        <h2>Citation</h2>
+        <p>Xinye Yang, Yitong Shen, Yizhu Wen, Jingzhe Zhang, Yumeng Zhang, Yiting Wang, Zhuangdi Zhu, Hanqing Guo, Yili Ren, Zhicheng Jiao, Xuyu Wang, Shiwen Mao. SAFE-T: A Survey and Framework for Trustworthy Healthcare AI Agents in the Internet of Medical Things. <em>IEEE Internet of Things Journal</em> (2026). https://doi.org/10.1109/JIOT.2026.3756010</p>
+        <pre><code>@article{yang2026safet,
+  title   = {{SAFE-T}: A Survey and Framework for Trustworthy Healthcare {AI} Agents in the {Internet of Medical Things}},
+  author  = {Yang, Xinye and Shen, Yitong and Wen, Yizhu and Zhang, Jingzhe and Zhang, Yumeng and Wang, Yiting and Zhu, Zhuangdi and Guo, Hanqing and Ren, Yili and Jiao, Zhicheng and Wang, Xuyu and Mao, Shiwen},
+  journal = {IEEE Internet of Things Journal},
+  year    = {2026},
+  doi     = {10.1109/JIOT.2026.3756010}
+}</code></pre>
+    </section>
+
+    <section>
+        <h2>FAQ</h2>
+        <details><summary>What does SAFE-T stand for?</summary><p>The five trustworthiness dimensions the framework uses: Security and Privacy, Accountability and Auditability, Fairness, Explainability, and Technology Integrity.</p></details><details><summary>Why is trustworthiness a system property for healthcare AI agents?</summary><p>Because the agent&#x27;s output depends on more than the language model: device data, retrieved evidence, memory, tool permissions and handoffs to clinicians. A faulty device reading, stale evidence or an over-broad tool permission can change a clinical decision even when the model answers medical questions accurately.</p></details><details><summary>How many studies does the survey cover?</summary><p>Its evidence map is a source-linked matrix of 226 healthcare AI agent studies, coded four times and audited against an archived database search.</p></details><details><summary>What are the main gaps in current evaluations of healthcare AI agents?</summary><p>Evaluations mostly use general medical data and offline settings; no study directly evaluates accountability at the input, memory or tool components of an agent; and none combines Internet of Medical Things fault testing with live use.</p></details><details><summary>Where is the paper published?</summary><p>In the IEEE Internet of Things Journal (2026), DOI 10.1109/JIOT.2026.3756010, available as Early Access on IEEE Xplore.</p></details>
+    </section>
+
+    <section>
+        <h2>Related</h2>
+        <ul><li><a href="../ehr2trace/">EHR2Trace</a>: auditable EHR data infrastructure for patient world models and clinical agents</li><li><a href="../cxr-vlm-reliability-routing/">Reliability Stress Tests and Decision-Time Routing for Chest X-ray Vision-Language Models</a></li><li><a href="../vrm-cloud-edge-triage/">Confidence-gated cloud-edge cascade triage</a></li><li><a href="../steering-out-of-the-loop/">Steering Out of the Loop</a>: telling released from added reasoning ability</li></ul>
+    </section>
+
+    <footer>
+        <p><a href="../../">Xinye Yang (Charlie)</a> · <a href="https://orcid.org/0009-0004-3143-4263" target="_blank" rel="noreferrer">ORCID</a> · <a href="https://scholar.google.com/citations?user=xEgmvx4AAAAJ" target="_blank" rel="noreferrer">Google Scholar</a> · <a href="https://github.com/Yangxinyee" target="_blank" rel="noreferrer">GitHub</a></p>
+    </footer>
+</main>
+</body>
+</html>
