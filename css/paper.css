@@ -19,3 +19,8 @@ details { border:1px solid var(--line); border-radius:6px; padding:10px 14px; ma
 summary { font-weight:600; cursor:pointer; } details p { margin:8px 0 0; }
 .note { color:var(--muted); font-size:14px; }
 footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+.table-wrap { overflow-x:auto; margin:12px 0; }
+table { border-collapse:collapse; width:100%; font-size:14px; line-height:1.45; }
+th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+th { background:var(--soft); font-weight:600; }
+table.matrix td { white-space:nowrap; } table.matrix td:first-child { font-weight:600; }
