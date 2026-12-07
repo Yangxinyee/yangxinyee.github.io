@@ -1,15 +1,31 @@
 {
   "profile": "https://scholar.google.com/citations?user=xEgmvx4AAAAJ&hl=en",
   "authorId": "xEgmvx4AAAAJ",
-  "updatedAt": "2026-11-01T05:41:25Z",
+  "updatedAt": "2026-12-07T22:58:03Z",
   "source": "Google Scholar via SerpAPI",
   "metrics": {
-    "citations": 50,
+    "citations": 53,
     "hIndex": 2,
     "i10Index": 1,
-    "publications": 8
+    "publications": 10
   },
   "publications": [
+    {
+      "title": "SAFE-T: A Survey and Framework for Trustworthy Healthcare AI Agents in the Internet of Medical Things",
+      "authors": "X Yang, Y Shen, Y Wen, J Zhang, Y Zhang, Y Wang, Z Zhu, H Guo, Y Ren, ...",
+      "venue": "IEEE Internet of Things Journal, 2026",
+      "year": "2026",
+      "citations": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xEgmvx4AAAAJ&citation_for_view=xEgmvx4AAAAJ%3AeQOLeE2rZwMC"
+    },
+    {
+      "title": "Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?",
+      "authors": "X Yang, Y Wang, H Bai",
+      "venue": "arXiv preprint arXiv:2611.38097, 2026",
+      "year": "2026",
+      "citations": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xEgmvx4AAAAJ&citation_for_view=xEgmvx4AAAAJ%3AYsMSGLbcyi4C"
+    },
     {
       "title": "Exploratory Evaluation of Radiology Report Embeddings and Mammographic Radiomics for Post-Cryoablation Biopsy and Biopsy-Proven Ipsilateral Breast Tumor Recurrence",
       "authors": "S Dubey, N Collins, X Yang, I Akinseye, Z Jiao, S Collins, C Boutros, ...",
@@ -23,7 +39,7 @@
       "authors": "X Yang, Y Wang, CT Lin, H Bai",
       "venue": "arXiv preprint arXiv:2609.38193, 2026",
       "year": "2026",
-      "citations": 0,
+      "citations": 1,
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xEgmvx4AAAAJ&citation_for_view=xEgmvx4AAAAJ%3ATyk-4Ss8FVUC"
     },
     {
@@ -31,7 +47,7 @@
       "authors": "X Yang, Z Zhong, S Collins, G Baird, X Wang, Z Jiao",
       "venue": "2026 IEEE/ACM Conference on Connected Health: Applications, Systems and …, 2026",
       "year": "2026",
-      "citations": 1,
+      "citations": 2,
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xEgmvx4AAAAJ&citation_for_view=xEgmvx4AAAAJ%3AzYLM7Y9cAGgC"
     },
     {
@@ -39,7 +55,7 @@
       "authors": "X Yang, Z Zhong, S Collins, M Bernstein, G Baird, T Healey, M Atalay, ...",
       "venue": "Smart Health, 100689, 2026",
       "year": "2026",
-      "citations": 0,
+      "citations": 1,
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xEgmvx4AAAAJ&citation_for_view=xEgmvx4AAAAJ%3AIjCSPb-OGe4C"
     },
     {
