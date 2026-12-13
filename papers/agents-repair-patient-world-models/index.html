@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can AI Agents Repair Patient World Models? | arXiv 2026</title>
+    <meta name="description" content="Claude and Codex edited ICU patient world models to fix drug effects. Only 2 of 23 edits hit the asked insulin effect, and every edit failed when insulin was stopped.">
+    <link rel="canonical" href="https://yangxinyee.github.io/papers/agents-repair-patient-world-models/">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="stylesheet" href="../../css/paper.css?v=1">
+    <meta name="citation_title" content="Can AI Agents Repair Patient World Models?">
+    <meta name="citation_author" content="Xinye Yang">
+    <meta name="citation_author" content="Yuli Wang">
+    <meta name="citation_author" content="Harrison Bai">
+    <meta name="citation_publication_date" content="2026/11/27">
+    <meta name="citation_journal_title" content="arXiv">
+    <meta name="citation_doi" content="10.48550/arXiv.2612.13763">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.13763">
+    <meta name="citation_abstract_html_url" content="https://yangxinyee.github.io/papers/agents-repair-patient-world-models/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "Can AI Agents Repair Patient World Models?",
+      "name": "Can AI Agents Repair Patient World Models?",
+      "url": "https://yangxinyee.github.io/papers/agents-repair-patient-world-models/",
+      "sameAs": [
+        "https://doi.org/10.48550/arXiv.2612.13763",
+        "https://arxiv.org/abs/2612.13763",
+        "https://www.alphaxiv.org/abs/2612.13763"
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.48550/arXiv.2612.13763"
+      },
+      "datePublished": "2026-11-27",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Xinye Yang",
+          "url": "https://yangxinyee.github.io/",
+          "sameAs": "https://orcid.org/0009-0004-3143-4263",
+          "affiliation": "University of Colorado Anschutz School of Medicine"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuli Wang",
+          "affiliation": "Johns Hopkins University School of Medicine"
+        },
+        {
+          "@type": "Person",
+          "name": "Harrison Bai",
+          "affiliation": "University of Colorado Anschutz School of Medicine"
+        }
+      ],
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "arXiv"
+      },
+      "abstract": "AI agents that edit a patient world model's weights, an instance of weight-space programming, can repair its drug effect on the question asked, yet leave it wrong where no one asked. In simulated intensive care units with known drug effects, Claude and Codex edited trained models, without gradients or the truth, to correct their predicted effects of doubling and halving insulin and norepinephrine. We scored every edit on the questions asked, unasked doses, and every model output. On doubled insulin, 2 of 23 submissions came within a tenth of the true effect by 95% interval, both Claude's on the first model. Even these fail where no one asked: every correction, our reference script included, fails when insulin is stopped, and 19 of the 20 insulin edits fall short when it is tripled. On unchecked outputs, 6 of the 17 submissions on other models pass the fit check yet raise total log loss beyond the spread between training seeds. Replaying the agents' estimation code shows three of the four misses on the first model had the right estimate but an edit falling short. Clinical world-model corrections should be scored with known truth, where the corrector was not asked to look.",
+      "description": "Claude and Codex were asked to fix the drug effects of an ICU patient world model by editing its weights, with no gradients and no answer key. In simulated ICUs where the true insulin and norepinephrine effects are known, only 2 of 23 submissions got doubled insulin within a tenth of the truth, every correction failed when insulin was stopped, and 19 of 20 insulin edits fell short when it was tripled. Most misses came from edits that installed a correct estimate too weakly, not from wrong estimates.",
+      "keywords": "patient world models, AI agents, weight-space programming, model editing, ICU, treatment effects, insulin, norepinephrine, known-truth evaluation, causal inference, Claude, Codex",
+      "workExample": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "patient-wm-agent-repair",
+          "codeRepository": "https://github.com/Yangxinyee/patient-wm-agent-repair"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a patient world model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A generative model of patient records, here intensive-care stays, that can be used as a treatment simulator: given a patient's history and a change in treatment, it predicts what happens next. The model in this paper is a 4.1M-parameter event-stream world model of glucose, blood pressure, insulin and norepinephrine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do patient world models get drug effects wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because doctors dose by the patient's condition. A model fit to records learns that large insulin doses go with high glucose, so it underestimates what insulin does. The unedited model predicted only 0.12 to 0.28 of the true effect of doubling insulin across three training seeds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI agents like Claude and Codex fix a world model by editing its weights?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only partly. On the asked question, doubled insulin, 2 of 23 submissions landed within a tenth of the true effect by 95% interval, both from Claude on the first model. The same edits failed on doses nobody asked about: every correction failed when insulin was stopped, and 19 of 20 insulin edits fell short when it was tripled. On other models, 6 of 17 submissions passed the agents' fit check but raised total log loss beyond the spread between training seeds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where did the agents go wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly in installing the estimate, not in estimating. Replaying the agents' own estimation code showed five of six estimates within 0.06 of the truth; for three of the four first-model runs that missed, the estimate was right and the weight edit delivered less than it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should corrections to clinical world models be evaluated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Against known truth, including where the corrector was not asked to look: unasked doses such as stopping or tripling a drug, a second measurement of the same quantity, and every output of the model, not only the question the edit was tuned on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the code available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The evaluation and estimator-audit code, the code that ran the agents, their full transcripts and the result files behind every number and figure are at github.com/Yangxinyee/patient-wm-agent-repair. The simulator, world model and simulated records will be released separately."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+<main class="paper">
+    <nav class="crumbs"><a href="../../">Xinye Yang</a> / <a href="../../#publications">Publications</a></nav>
+    <header>
+        <div class="badges"><span class="badge">arXiv 2026</span><span class="badge">Preprint</span><span class="badge">Open source</span></div>
+        <h1>Can AI Agents Repair Patient World Models?</h1>
+        <p class="authors"><strong>Xinye Yang</strong>, Yuli Wang, Harrison Bai</p>
+        <p class="venue">arXiv preprint arXiv:2612.13763 (2026) · DOI: <a href="https://doi.org/10.48550/arXiv.2612.13763" target="_blank" rel="noreferrer">10.48550/arXiv.2612.13763</a></p>
+        <div class="links"><a class="btn" href="https://doi.org/10.48550/arXiv.2612.13763" target="_blank" rel="noreferrer">Paper (DOI)</a><a class="btn" href="https://arxiv.org/pdf/2612.13763" target="_blank" rel="noreferrer">PDF</a><a class="btn" href="https://github.com/Yangxinyee/patient-wm-agent-repair" target="_blank" rel="noreferrer">Code</a><a class="btn" href="https://arxiv.org/abs/2612.13763" target="_blank" rel="noreferrer">arXiv abstract</a><a class="btn" href="https://www.alphaxiv.org/abs/2612.13763" target="_blank" rel="noreferrer">alphaXiv</a><a class="btn btn-quiet" href="#cite">Cite</a></div>
+    </header>
+
+    <section>
+        <h2>TL;DR</h2>
+        <p class="tldr">Claude and Codex were asked to fix the drug effects of an ICU patient world model by editing its weights, with no gradients and no answer key. In simulated ICUs where the true insulin and norepinephrine effects are known, only 2 of 23 submissions got doubled insulin within a tenth of the truth, every correction failed when insulin was stopped, and 19 of 20 insulin edits fell short when it was tripled. Most misses came from edits that installed a correct estimate too weakly, not from wrong estimates.</p>
+        <p class="tldr-zh" lang="zh-CN">中文简介：我们让 Claude 和 Codex 两个 AI 智能体直接修改 ICU 患者世界模型的权重（不用梯度、不给答案），修正它对胰岛素和去甲肾上腺素药效的预测。在药效已知的模拟 ICU 中，23 次提交里只有 2 次把&quot;胰岛素加倍&quot;的效应修到真实值的 10% 以内；在没被问到的剂量上，所有修正在停用胰岛素时都失败，20 个胰岛素修改中有 19 个在剂量三倍时不足。多数失败来自&quot;估计对了、但写进权重时打了折扣&quot;，而不是估计本身错了。结论：临床世界模型的修正应当用已知真值评估，而且要看修正者没被要求检查的地方。</p>
+    </section>
+
+    <section>
+        <h2>Key points</h2>
+        <ul><li>Testbed: simulated intensive-care units (25-hour stays, finger-stick and laboratory glucose, arterial and cuff MAP, hourly insulin and norepinephrine) where the true drug effects are known, and a 4.1M-parameter event-stream patient world model trained on 30,000 stays per world.</li><li>Because doses follow the patient&#x27;s condition, the unedited model reads only 0.12 to 0.28 of the true effect of doubling insulin across three training seeds (0.13 for seed 0).</li><li>Claude and Codex got the weights, training records, tuning stays and a forward-pass tool, but no gradients and no truth. Both chose to estimate the effect from the records and then write that estimate into the weights.</li><li>Asked question: on doubled insulin, 2 of 23 agent submissions came within a tenth of the true effect by 95% interval (Claude, 0.96 and 0.98). A designed reference script read 0.90; fine-tuning and steering at most 0.66.</li><li>Unasked doses: every correction, the reference script included, fails when insulin is stopped; 19 of the 20 insulin edits fall short when it is tripled; on laboratory glucose instead of finger-stick, agent edits reach 0.37 to 0.83 of the true effect.</li><li>Unchecked outputs: 6 of 17 submissions on other models pass the agents&#x27; fit check yet raise total log loss beyond the spread between training seeds; Claude&#x27;s first edit raises it by 6.3 nats per stay.</li><li>Estimator replay: five of six seed-0 estimates lie within 0.06 of the truth; three of the four seed-0 misses had the right estimate and an edit that installed less than it.</li></ul>
+    </section>
+
+    <section>
+        <h2>Abstract</h2>
+        <p>AI agents that edit a patient world model&#x27;s weights, an instance of weight-space programming, can repair its drug effect on the question asked, yet leave it wrong where no one asked. In simulated intensive care units with known drug effects, Claude and Codex edited trained models, without gradients or the truth, to correct their predicted effects of doubling and halving insulin and norepinephrine. We scored every edit on the questions asked, unasked doses, and every model output. On doubled insulin, 2 of 23 submissions came within a tenth of the true effect by 95% interval, both Claude&#x27;s on the first model. Even these fail where no one asked: every correction, our reference script included, fails when insulin is stopped, and 19 of the 20 insulin edits fall short when it is tripled. On unchecked outputs, 6 of the 17 submissions on other models pass the fit check yet raise total log loss beyond the spread between training seeds. Replaying the agents&#x27; estimation code shows three of the four misses on the first model had the right estimate but an edit falling short. Clinical world-model corrections should be scored with known truth, where the corrector was not asked to look.</p>
+    </section>
+
+    <section id="cite">
+        <h2>Citation</h2>
+        <p>Xinye Yang, Yuli Wang, Harrison Bai. Can AI Agents Repair Patient World Models? arXiv preprint arXiv:2612.13763 (2026). https://doi.org/10.48550/arXiv.2612.13763</p>
+        <pre><code>@article{yang2026repair,
+  title   = {Can AI Agents Repair Patient World Models?},
+  author  = {Yang, Xinye and Wang, Yuli and Bai, Harrison},
+  journal = {arXiv preprint arXiv:2612.13763},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.13763}
+}</code></pre>
+    </section>
+
+    <section>
+        <h2>FAQ</h2>
+        <details><summary>What is a patient world model?</summary><p>A generative model of patient records, here intensive-care stays, that can be used as a treatment simulator: given a patient&#x27;s history and a change in treatment, it predicts what happens next. The model in this paper is a 4.1M-parameter event-stream world model of glucose, blood pressure, insulin and norepinephrine.</p></details><details><summary>Why do patient world models get drug effects wrong?</summary><p>Because doctors dose by the patient&#x27;s condition. A model fit to records learns that large insulin doses go with high glucose, so it underestimates what insulin does. The unedited model predicted only 0.12 to 0.28 of the true effect of doubling insulin across three training seeds.</p></details><details><summary>Can AI agents like Claude and Codex fix a world model by editing its weights?</summary><p>Only partly. On the asked question, doubled insulin, 2 of 23 submissions landed within a tenth of the true effect by 95% interval, both from Claude on the first model. The same edits failed on doses nobody asked about: every correction failed when insulin was stopped, and 19 of 20 insulin edits fell short when it was tripled. On other models, 6 of 17 submissions passed the agents&#x27; fit check but raised total log loss beyond the spread between training seeds.</p></details><details><summary>Where did the agents go wrong?</summary><p>Mostly in installing the estimate, not in estimating. Replaying the agents&#x27; own estimation code showed five of six estimates within 0.06 of the truth; for three of the four first-model runs that missed, the estimate was right and the weight edit delivered less than it.</p></details><details><summary>How should corrections to clinical world models be evaluated?</summary><p>Against known truth, including where the corrector was not asked to look: unasked doses such as stopping or tripling a drug, a second measurement of the same quantity, and every output of the model, not only the question the edit was tuned on.</p></details><details><summary>Is the code available?</summary><p>Yes. The evaluation and estimator-audit code, the code that ran the agents, their full transcripts and the result files behind every number and figure are at github.com/Yangxinyee/patient-wm-agent-repair. The simulator, world model and simulated records will be released separately.</p></details>
+    </section>
+
+    <section>
+        <h2>Related</h2>
+        <ul><li><a href="../steering-out-of-the-loop/">Steering Out of the Loop</a>, the same authors&#x27; audit of a weight-space-programming edit of a small reasoning model</li><li><a href="../ehr2trace/">EHR2Trace</a>, auditable EHR data infrastructure for patient world models and clinical agents</li><li><a href="../../blog/omop-vs-meds-patient-world-models/">OMOP or MEDS for Patient World Models?</a> (blog)</li></ul>
+    </section>
+
+    <footer>
+        <p><a href="../../">Xinye Yang (Charlie)</a> · <a href="https://orcid.org/0009-0004-3143-4263" target="_blank" rel="noreferrer">ORCID</a> · <a href="https://scholar.google.com/citations?user=xEgmvx4AAAAJ" target="_blank" rel="noreferrer">Google Scholar</a> · <a href="https://github.com/Yangxinyee" target="_blank" rel="noreferrer">GitHub</a></p>
+    </footer>
+</main>
+</body>
+</html>

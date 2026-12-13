@@ -47,6 +47,7 @@ const translations = {
         news: {
             title: "News",
             safet: "Our survey and framework for trustworthy healthcare AI agents in the Internet of Medical Things (SAFE-T) is published in the IEEE Internet of Things Journal.",
+            pwmrepair: "Our preprint asking whether AI agents such as Claude and Codex can repair the drug effects of a patient world model by editing its weights is on arXiv, with code and full agent transcripts.",
             steering: "Our preprint asking whether weight-space programming adds reasoning ability to small looping models is on arXiv, with code and raw generations.",
             cbc: "Our exploratory study of mammographic radiomics and radiology report embeddings after breast cryoablation is published in Clinical Breast Cancer.",
             ehr2trace: "Our preprint on auditable EHR data infrastructure for patient world models and clinical agents is on arXiv, with open-source code.",
@@ -154,6 +155,7 @@ const translations = {
         news: {
             title: "动态",
             safet: "我们关于物联网医疗场景下可信医疗 AI 智能体的综述与框架 SAFE-T 发表于 IEEE Internet of Things Journal。",
+            pwmrepair: "我们的预印本已发布在 arXiv：Claude、Codex 等 AI 智能体能否通过直接修改权重来修正患者世界模型的药效预测？代码与完整智能体运行记录已开源。",
             steering: "我们的预印本已发布在 arXiv：权重空间编程是否为容易陷入循环的小推理模型新增了推理能力？代码与原始生成结果已开源。",
             cbc: "我们关于乳腺冷冻消融后乳腺 X 线影像组学与放射报告文本嵌入的探索性研究发表于 Clinical Breast Cancer。",
             ehr2trace: "我们关于面向患者世界模型与临床智能体的可审计 EHR 数据基础设施的预印本已发布在 arXiv，代码已开源。",

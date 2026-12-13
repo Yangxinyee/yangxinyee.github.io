@@ -46,11 +46,21 @@ document.addEventListener('DOMContentLoaded', () => {
         ['EHR2Trace', '/papers/ehr2trace/'],
         ['Post-Cryoablation Biopsy', '/papers/breast-cryoablation-radiomics-reports/'],
         ['Steering Out of the Loop', '/papers/steering-out-of-the-loop/'],
-        ['SAFE-T: A Survey and Framework', '/papers/safe-t-trustworthy-healthcare-ai-agents/']
+        ['SAFE-T: A Survey and Framework', '/papers/safe-t-trustworthy-healthcare-ai-agents/'],
+        ['Can AI Agents Repair Patient World Models', '/papers/agents-repair-patient-world-models/']
     ];
 
-    // Recent papers not yet indexed by Google Scholar; skipped automatically once Scholar lists the same title.
+    // Hand-checked metadata. Papers Scholar does not list yet are shown first; for papers it lists,
+    // these authors and venues replace Scholar's truncated ones and Scholar keeps the citation counts.
     const manualPublications = [
+        {
+            title: 'Can AI Agents Repair Patient World Models?',
+            authors: 'X Yang, Y Wang, H Bai',
+            venue: 'arXiv preprint arXiv:2612.13763',
+            year: '2026',
+            citations: 0,
+            link: 'https://arxiv.org/abs/2612.13763'
+        },
         {
             title: 'SAFE-T: A Survey and Framework for Trustworthy Healthcare AI Agents in the Internet of Medical Things',
             authors: 'X Yang, Y Shen, Y Wen, J Zhang, Y Zhang, Y Wang, Z Zhu, H Guo, Y Ren, Z Jiao, X Wang, S Mao',
@@ -82,6 +92,54 @@ document.addEventListener('DOMContentLoaded', () => {
             year: '2026',
             citations: 0,
             link: 'https://arxiv.org/abs/2609.38193'
+        },
+        {
+            title: 'Reliability Stress Tests and Decision-Time Routing for Chest X-ray Vision-Language Models',
+            authors: 'X Yang, Z Zhong, S Collins, G Baird, X Wang, Z Jiao',
+            venue: '2026 IEEE/ACM Conference on Connected Health: Applications, Systems and Technologies',
+            year: '2026',
+            citations: 0,
+            link: 'https://doi.org/10.1109/CHASE69719.2026.00073'
+        },
+        {
+            title: 'Confidence-gated cloud-edge cascade triage via variational risk minimization for medical imaging',
+            authors: 'X Yang, Z Zhong, S Collins, M Bernstein, G Baird, T Healey, M Atalay, et al.',
+            venue: 'Smart Health · 100689',
+            year: '2026',
+            citations: 0,
+            link: 'https://doi.org/10.1016/j.smhl.2026.100689'
+        },
+        {
+            title: 'A Unified Platform for Radiology Report Generation and Clinician-Centered AI Evaluation',
+            authors: 'Z Ma, X Yang, Z Atalay, A Yang, S Collins, H Bai, M Bernstein, G Baird, et al.',
+            venue: 'medRxiv · 2025.07.07.25331018',
+            year: '2025',
+            citations: 0,
+            link: 'https://doi.org/10.1101/2025.07.07.25331018'
+        },
+        {
+            title: 'The AI Challenge: A Turing Test Pilot Study of Attendings and Residents in Identifying AI-Generated Content',
+            authors: 'Z Ma, X Yang, Z Atalay, Z Zhong, S Collins, H Bai, M Bernstein, A Pandey, et al.',
+            venue: 'Meta-Radiology · 100199',
+            year: '2025',
+            citations: 0,
+            link: 'https://doi.org/10.1016/j.metrad.2025.100199'
+        },
+        {
+            title: 'Understanding the brain with attention: A survey of transformers in brain sciences',
+            authors: 'C Chen, H Wang, Y Chen, Z Yin, X Yang, H Ning, Q Zhang, W Li, R Xiao, et al.',
+            venue: 'Brain-X · 1(3), e29',
+            year: '2023',
+            citations: 0,
+            link: 'https://doi.org/10.1002/brx2.29'
+        },
+        {
+            title: 'Optimization of CNN for Diagnosis on Lung Disease by Lung Segmentation and Rib Suppression',
+            authors: 'X Yang, Y Liu, Z Lin, L Zhong, TT Toe',
+            venue: '15th International Symposium on Computational Intelligence and Design',
+            year: '2022',
+            citations: 0,
+            link: 'https://doi.org/10.1109/iscid56505.2022.00063'
         }
     ];
 
@@ -137,9 +195,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const fragment = document.createDocumentFragment();
         const normalize = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
         const listed = new Set(scholarData.publications.map((publication) => normalize(publication.title)));
+        // Hand-checked author lists and venues replace Scholar's truncated ones; Scholar keeps the citation counts.
+        const manualByTitle = new Map(manualPublications.map((publication) => [normalize(publication.title), publication]));
         const publications = [
             ...manualPublications.filter((publication) => !listed.has(normalize(publication.title))),
-            ...scholarData.publications
+            ...scholarData.publications.map((publication) => {
+                const manual = manualByTitle.get(normalize(publication.title));
+                return manual ? { ...publication, authors: manual.authors, venue: manual.venue } : publication;
+            })
         ];
 
         publications.forEach((publication) => {
@@ -170,7 +233,9 @@ document.addEventListener('DOMContentLoaded', () => {
             title.append(link);
 
             const venue = element('p', 'paper-venue');
-            venue.append(element('em', '', [publication.venue, publication.year].filter(Boolean).join(', ')));
+            const venueText = String(publication.venue || '');
+            const showYear = publication.year && !venueText.trim().endsWith(String(publication.year));
+            venue.append(element('em', '', [venueText, showYear ? publication.year : ''].filter(Boolean).join(', ')));
             const citations = Number(publication.citations || 0);
             if (citations > 0) venue.append(document.createTextNode(language === 'zh' ? ` · 引用 ${citations}` : ` · cited by ${citations}`));
 
