@@ -1,13 +1,13 @@
 {
   "profile": "https://scholar.google.com/citations?user=xEgmvx4AAAAJ&hl=en",
   "authorId": "xEgmvx4AAAAJ",
-  "updatedAt": "2026-12-07T22:58:03Z",
+  "updatedAt": "2026-12-15T06:46:17Z",
   "source": "Google Scholar via SerpAPI",
   "metrics": {
-    "citations": 53,
+    "citations": 54,
     "hIndex": 2,
     "i10Index": 1,
-    "publications": 10
+    "publications": 11
   },
   "publications": [
     {
@@ -19,11 +19,19 @@
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xEgmvx4AAAAJ&citation_for_view=xEgmvx4AAAAJ%3AeQOLeE2rZwMC"
     },
     {
+      "title": "Can AI Agents Repair Patient World Models?",
+      "authors": "X Yang, Y Wang, H Bai",
+      "venue": "arXiv preprint arXiv:2612.13763, 2026",
+      "year": "2026",
+      "citations": 0,
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xEgmvx4AAAAJ&citation_for_view=xEgmvx4AAAAJ%3AWF5omc3nYNoC"
+    },
+    {
       "title": "Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?",
       "authors": "X Yang, Y Wang, H Bai",
       "venue": "arXiv preprint arXiv:2611.38097, 2026",
       "year": "2026",
-      "citations": 0,
+      "citations": 1,
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xEgmvx4AAAAJ&citation_for_view=xEgmvx4AAAAJ%3AYsMSGLbcyi4C"
     },
     {
@@ -35,7 +43,7 @@
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=xEgmvx4AAAAJ&citation_for_view=xEgmvx4AAAAJ%3AW7OEmFMy1HYC"
     },
     {
-      "title": "EHR2Trace: Auditable EHR Data Infrastructure for Patient World Models and Clinical Agents",
+      "title": "EHR2Trace: Auditable EHR data infrastructure for patient world models and clinical agents",
       "authors": "X Yang, Y Wang, CT Lin, H Bai",
       "venue": "arXiv preprint arXiv:2609.38193, 2026",
       "year": "2026",
