@@ -15,6 +15,7 @@
     <meta property="og:description" content="What a patient world model needs from EHR data, what OMOP CDM and MEDS each keep and lose, how three MIMIC-IV converters timestamp the same diagnosis differently, two ways to encode when a fact became available, and eight checks to run before training.">
     <meta property="og:url" content="https://yangxinyee.github.io/blog/omop-vs-meds-patient-world-models/">
     <meta property="article:published_time" content="2026-10-17">
+    <meta property="article:modified_time" content="2026-12-18">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -24,7 +25,7 @@
       "url": "https://yangxinyee.github.io/blog/omop-vs-meds-patient-world-models/",
       "mainEntityOfPage": "https://yangxinyee.github.io/blog/omop-vs-meds-patient-world-models/",
       "datePublished": "2026-10-17",
-      "dateModified": "2026-10-17",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "author": {
         "@type": "Person",
@@ -43,7 +44,7 @@
         {"@type": "Thing", "name": "MIMIC-IV"}
       ],
       "mentions": [
-        {"@type": "SoftwareSourceCode", "name": "EHR2Trace", "codeRepository": "https://github.com/Yangxinyee/ehr2trace"},
+        {"@type": "SoftwareSourceCode", "name": "EHR2Trace", "version": "0.8.0", "url": "https://yangxinyee.github.io/projects/ehr2trace/", "codeRepository": "https://github.com/Yangxinyee/ehr2trace", "identifier": "https://doi.org/10.5281/zenodo.25320453", "sameAs": ["https://pypi.org/project/ehr2trace/0.8.0/", "https://doi.org/10.5281/zenodo.25320453"]},
         {"@type": "SoftwareSourceCode", "name": "MIMIC_IV_MEDS", "codeRepository": "https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS"},
         {"@type": "SoftwareSourceCode", "name": "OHDSI MIMIC ETL", "codeRepository": "https://github.com/OHDSI/MIMIC"},
         {"@type": "SoftwareSourceCode", "name": "meds_etl", "codeRepository": "https://github.com/Medical-Event-Data-Standard/meds_etl"},
@@ -78,7 +79,7 @@
           "name": "How should I record when a fact became available?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Either move the event to the time it became known (split collection and result into two events), which every MEDS tool handles, or keep the event time and add an available_time column, which keeps the clinical timeline but requires every downstream tool to filter on it. You can convert the second into the first with one rewrite before handing data to standard tools."
+            "text": "Use the MEDS time field for availability. MIMIC_IV_MEDS separates collection and reporting into two events. EHR2Trace v0.8.0 defaults to one result row with time for reporting and occurrence_time for collection."
           }
         },
         {
@@ -92,16 +93,20 @@
       ]
     }
     </script>
+    <style>
+        .post article :is(p, li) code { overflow-wrap: anywhere; }
+        .post article .table-wrap table { min-width: 540px; margin: 0; }
+    </style>
 </head>
 <body>
 <main class="paper post">
     <nav class="crumbs"><a href="../../">Xinye Yang</a> / <a href="../">Blog</a></nav>
     <header>
         <h1>OMOP or MEDS for Patient World Models? Time, Actions and Meaning in Three MIMIC-IV Conversions</h1>
-        <p class="venue">Xinye Yang · <time datetime="2026-10-17">October 17, 2026</time> · 10 min read</p>
+        <p class="venue">Xinye Yang · <time datetime="2026-10-17">October 17, 2026</time> · Updated <time datetime="2026-12-18">December 18, 2026</time> · 10 min read</p>
     </header>
     <article>
-<p><strong>TL;DR.</strong> OMOP CDM tells you what an event <em>is</em>, in concepts that mean the same thing across hospitals. MEDS tells you <em>in what order</em> things happened to one patient, in the shape a sequence model reads. A patient world model needs both, plus three things neither format guarantees: when each fact became available, which events were actions rather than observations, and a way back to the source row. The format matters less than the decisions the converter made. In MIMIC-IV the same diagnosis is dated at ED registration or admission by the OHDSI ETL and at discharge by the MEDS community's ETL and by EHR2Trace. On the full MIMIC-IV, back-filling diagnoses to admission moved an in-hospital mortality model from AUROC 0.829 to 0.965 in validation, and the back-filled model fell to 0.642 on realistic inputs.</p>
+<p><strong>TL;DR.</strong> OMOP CDM tells you what an event <em>is</em>, in concepts that mean the same thing across hospitals. MEDS tells you <em>in what order</em> a converter placed events for one patient, in the shape a sequence model reads. A patient world model needs both, plus three things neither format guarantees: when each fact became available, which events were actions rather than observations, and a way back to the source row. The format matters less than the decisions the converter made. In MIMIC-IV the same diagnosis is dated at ED registration or admission by the OHDSI ETL and at discharge by the MEDS community's ETL and by EHR2Trace. On the full MIMIC-IV, back-filling diagnoses to admission moved an in-hospital mortality model from AUROC 0.829 to 0.965 in validation, and the back-filled model fell to 0.642 on realistic inputs.</p>
 <hr />
 <h2>What a patient world model asks of its data</h2>
 <p>A patient world model learns how a patient's state evolves, and how it responds to what clinicians do. Trained on EHR event streams, it is asked to roll a patient forward from a point in time, sometimes under a different action. That puts five demands on the data:</p>
@@ -115,22 +120,25 @@
 <h2>The two formats, briefly</h2>
 <p><strong>OMOP CDM 5.4</strong> is a relational model for observational research. Facts live in domain tables (<code>condition_occurrence</code>, <code>drug_exposure</code>, <code>measurement</code>, and so on), are attached to visits, and are mapped to standard concepts (SNOMED, LOINC, RxNorm) so that a cohort definition written once runs at any site. Each row has a type concept that records <em>where the information came from</em>: for drugs, 32838 is an EHR prescription, 32825 an EHR dispensing record, 32818 an EHR administration record.</p>
 <p><strong>MEDS</strong> is a minimal event stream for machine learning: <code>subject_id</code>, <code>time</code>, <code>code</code>, and optional <code>numeric_value</code> and <code>text_value</code>, in Parquet shards where each subject sits in one shard, sorted by time. <code>time</code> may be null for static facts. The schema is open, so extension columns are allowed. Code metadata can carry <code>parent_codes</code> that point to external vocabularies, including OMOP. Tasks are defined as labels with a <code>prediction_time</code>, the inclusive end of the data a model may use, often extracted with <a href="https://arxiv.org/abs/2406.19653">ACES</a>.</p>
+<div class="table-wrap">
 <table>
 <thead>
 <tr><th>Need</th><th>OMOP CDM 5.4</th><th>MEDS 0.4</th></tr>
 </thead>
 <tbody>
 <tr><td>Event order per patient</td><td>Reconstructed by joining tables</td><td>Native: one sorted stream per subject</td></tr>
-<tr><td>When a fact became available</td><td>No field for it</td><td>No field for it; <code>time</code> is what as-of joins use</td></tr>
+<tr><td>When a fact became available</td><td>No field for it</td><td>The converter chooses what <code>time</code> means. As-of joins use that field.</td></tr>
 <tr><td>Action vs observation</td><td>Drug type concept (prescription, dispense, administration)</td><td>Only what the code string or an extension column says</td></tr>
 <tr><td>Cross-site meaning</td><td>Standard concepts, the format's main strength</td><td>Source codes by default; <code>parent_codes</code> can link to OMOP</td></tr>
 <tr><td>Source row</td><td><code>*_source_value</code> keeps the value, not the row</td><td>Only if an extension column carries it</td></tr>
 <tr><td>Task definition</td><td>Cohorts in ATLAS</td><td>Labels with <code>prediction_time</code>, ACES</td></tr>
 </tbody>
 </table>
+</div>
 <p>Neither format has a field for availability. Both leave it to the converter.</p>
 <h2>Same fact, different timestamps</h2>
 <p>MIMIC-IV assigns diagnosis codes at discharge and gives them no time of their own. A converter has to choose one, and the three open-source converters do not all agree:</p>
+<div class="table-wrap">
 <table>
 <thead>
 <tr><th>Converter</th><th>Diagnosis time</th><th>Lab result time</th></tr>
@@ -138,33 +146,32 @@
 <tbody>
 <tr><td><a href="https://github.com/OHDSI/MIMIC">OHDSI MIMIC ETL</a> (OMOP)</td><td>ED registration, or admission if none (<code>condition_start_datetime</code>)</td><td>Specimen collection (<code>charttime</code>)</td></tr>
 <tr><td><a href="https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS">MIMIC_IV_MEDS</a> 0.2 (MEDS)</td><td>Discharge</td><td>Two events: collection at <code>charttime</code>, the result at <code>storetime</code></td></tr>
-<tr><td><a href="https://github.com/Yangxinyee/ehr2trace">EHR2Trace</a> (MEDS and OMOP)</td><td>Discharge, with the admission time kept beside it for audit</td><td>One event: <code>time</code> at collection, <code>available_time</code> at the earliest store time</td></tr>
+<tr><td><a href="https://pypi.org/project/ehr2trace/0.8.0/">EHR2Trace v0.8.0</a> (default MEDS)</td><td>Discharge for inpatient ICD codes</td><td>One result row with <code>time</code> at the earliest recorded store time and <code>occurrence_time</code> at collection</td></tr>
 </tbody>
 </table>
+</div>
 <p>The OHDSI choice is reasonable for what OMOP is for: a condition that was present during a stay is dated to the stay, and cohort studies ask whether a patient had it, not when it was coded. For prediction it is a leak, and so is dating a lab result at collection: the value was not visible until the lab stored it, often hours later. A MEDS view built from that OMOP database would place every discharge diagnosis at the start of the admission, and an as-of join at hour six would hand the model the answer.</p>
-<p>We measured the cost on the full MIMIC-IV (131,007 patients, in-hospital mortality predicted six hours after admission). Trained and tested with diagnoses back-filled to admission, the model scored AUROC 0.965. Trained and tested on inputs restricted to what was available, it scored 0.829. The back-filled model, tested on the realistic inputs, scored 0.642. The first number is the one a paper would report; the last is the one a hospital would get.</p>
-<h2>Two ways to encode availability</h2>
-<p>The MEDS ETL and EHR2Trace both avoid the leak, in different ways. The difference matters for a world model.</p>
-<p>For diagnoses the two agree: MIMIC-IV says nothing about when a code was decided, so both place it at discharge rather than date a diagnosis before the evidence for it existed. They differ for everything that has two real times, such as labs.</p>
-<p><strong>Move the event to when it became known.</strong> MIMIC_IV_MEDS splits each lab into a collection event (no value) and a result event at store time. Every MEDS tool handles this correctly, because <code>time</code> already means "visible from". The cost is the clinical timeline: the value is attached to when it was reported, not to when the blood was drawn, so a model learning physiology sees it shifted by the lab's turnaround time, which varies by test and by hour.</p>
-<p><strong>Keep the event time and add an availability time.</strong> EHR2Trace writes <code>time</code> as when the event happened and <code>available_time</code> as when it could first be seen; where the source gives no separate time, the two are equal and the row is flagged as assumed. In the MIMIC-IV demo, 71% of events have an availability later than their event time. This keeps the dynamics a world model is supposed to learn, and lets you build inputs with a strict as-of filter. The cost is that every downstream tool has to know about the extra column. A tool that reads only <code>time</code>, which is how standard MEDS task extraction works, will leak.</p>
-<p>The second form converts to the first with one rewrite, so you can keep both:</p>
-<pre><code class="language-python">import polars as pl
+<p>We measured the cost on the full MIMIC-IV (131,007 patients, in-hospital mortality predicted six hours after admission). Trained and tested with diagnoses back-filled to admission, the model scored AUROC 0.965. Trained and tested on inputs restricted to what was available, it scored 0.829. The back-filled model, tested on the realistic inputs, scored 0.642. The drop to 0.642 shows how sensitive this model was to the timing of its inputs.</p>
+<h2 id="availability">Two ways to encode availability</h2>
+<p>Suppose a lab draws blood at 09:00 and reports a result at 11:00. At 10:00, the model may know that someone drew blood. It cannot yet know the result. The converters differ in what they show the model during those two hours.</p>
+<p><strong>Two events.</strong> MIMIC_IV_MEDS records a collection at 09:00 without a value, then a result at 11:00. A model can see the collection while it waits for the result.</p>
+<p><strong>One result with two timestamps.</strong> In the default EHR2Trace v0.8.0 MEDS export, <code>time</code> is 11:00 and <code>occurrence_time</code> is 09:00. The entire result row enters the history at 11:00. Once visible, the row tells the model when the sample was taken. Filtering by collection time alone would reveal the value two hours early.</p>
+<p>The same distinction matters beyond labs. EHR2Trace makes inpatient ICD procedure codes available at discharge and preserves the procedure date. For a prescription linked to a pharmacy order, availability is the later of the prescription start and the order entry. Check <code>AVAILABILITY_ASSUMED</code> where a source lacks a separate timestamp.</p>
+<p><strong>Check the export before filtering.</strong> In <code>metadata/dataset.json</code>, <code>time_clock</code> defaults to <code>available</code>. With <code>meds.time_clock: occurrence</code>, <code>time</code> instead holds the event time. In v0.8.0 the deprecated <code>available_time</code> field still holds availability for either setting. Rebuild older layers using the <a href="https://github.com/Yangxinyee/ehr2trace/blob/v0.8.0/CHANGELOG.md">migration notes</a>.</p>
+<p>After running the <a href="../mimic-iv-to-meds/">MIMIC-IV demo</a>, keep <code>EHR_WORK_ROOT</code> set in the same shell. The package helper reads the clock from the export and selects the rows visible at the cutoff under either setting. Replace the example cutoff with the UTC prediction time for your task.</p>
+<pre><code class="language-python">from datetime import datetime, timezone
+from ehr2trace.meds import as_of_view
+from ehr2trace.paths import WorkLayout
 
-events = pl.scan_parquet("work/mimiciv/meds/data/**/*.parquet")
-as_known = (
-    events
-    .with_columns(
-        event_time=pl.col("time"),
-        time=pl.coalesce("available_time", "time"),   # visible-from time
-    )
-    .sort(["subject_id", "time"])
-)
-# Write as_known out as shards for ACES or any tool that filters on `time`.
+layout = WorkLayout.from_env("mimiciv")
+cutoff = datetime(2150, 1, 1, 10, tzinfo=timezone.utc)
+history = as_of_view(layout, cutoff)
+print(history.select("subject_id", "time", "occurrence_time", "code").head())
 </code></pre>
-<p>Use the as-known view for task extraction and baselines. Use the two-time view when the model's job is to learn what happens to the patient, not only what the record shows.</p>
+<p>EHR2Trace stores UTC timestamps without a zone. The helper converts a timezone-aware cutoff to UTC and treats a naive cutoff as UTC. Apply the visibility filter first. Then use <code>occurrence_time</code> to study the clinical sequence within that history.</p>
 <h2>Actions are not observations</h2>
-<p>Medications show how much the converter decides. On the 100-patient MIMIC-IV demo:</p>
+<p>Medications show how much the converter decides. These counts come from the original 100-patient MIMIC-IV demo comparison, before the v0.8.0 update.</p>
+<div class="table-wrap">
 <table>
 <thead>
 <tr><th>Conversion</th><th>Medication records</th></tr>
@@ -176,14 +183,15 @@ as_known = (
 <tr><td>EHR2Trace</td><td>17,498 orders, 15,225 dispenses and 81,638 administrations, each with an <code>event_kind</code></td></tr>
 </tbody>
 </table>
+</div>
 <p>For a cohort study, "this patient was prescribed vancomycin" is often the right grain. For a world model it is the wrong one. A prescription is an intention; an administration is the intervention; an administration recorded as not given is information about the patient. A model trained on prescriptions alone learns that drugs act at the moment of the order, and a counterfactual that removes the order removes nothing that happened.</p>
 <p>If your data has only one medication stage, say so in the task definition. If it has several, keep them as separate events and let the action be the administration.</p>
 <h2>Meaning across hospitals</h2>
-<p>This is where OMOP earns its keep. In the OHDSI demo conversion, 98.3% of rows carry a standard concept. In EHR2Trace's, built without manual mappings, 18.9% do: it maps a term only when the mapping is exact or a person confirmed it, and queues the rest for review. For OHDSI analyses on MIMIC-IV today, the OHDSI ETL is the better choice.</p>
+<p>This is where OMOP earns its keep. In the OHDSI demo conversion, 98.3% of rows carry a standard concept. In the original EHR2Trace comparison with a vocabulary and no manual mappings, 18.9% carried a concept. EHR2Trace queues unresolved mappings for review. For OHDSI analyses on MIMIC-IV today, the OHDSI ETL is the better choice.</p>
 <p>For a world model the question is narrower: will the vocabulary the model learns at one hospital line up with another's? A MEDS code such as <code>LAB//RESULT//50912//mg/dL</code> is precise and local. Two things help:</p>
 <ul>
 <li><strong>Link codes to concepts, don't replace them.</strong> MEDS <code>parent_codes</code> can point to LOINC or RxNorm through OMOP, and MIMIC_IV_MEDS does this for labs. You keep the source code as the token and gain a bridge for transfer.</li>
-<li><strong>Treat units as part of meaning.</strong> Putting the unit in the code keeps g/L and % apart, but it also splits one test into several tokens. In the MIMIC-IV demo five lab codes mix units with no conversion between them; MCHC (item 51249) appears in both g/L and %. Normalize where a conversion exists and report the rest, rather than letting either the converter or the tokenizer decide silently.</li>
+<li><strong>Treat units as part of meaning.</strong> Putting the unit in the code keeps g/L and % apart, but it also splits one test into several tokens. In the MIMIC-IV demo five lab codes mix units with no conversion between them. EHR2Trace v0.8.0 lists these five codes in its MIMIC-IV configuration and checks how often the secondary unit appears. Check the units before pooling values.</li>
 </ul>
 <h2>Conversions that cannot be undone</h2>
 <ul>
@@ -205,7 +213,7 @@ as_known = (
 </ol>
 <h2>What is still open</h2>
 <ul>
-<li>MEDS allows extension columns but does not name any for availability, event stage or provenance, so each project invents its own and tools ignore them. A small shared convention, even just <code>available_time</code> and an event-kind column, would let task extractors filter correctly by default.</li>
+<li>MEDS allows extension columns but does not name any for availability, event stage or provenance, so each project invents its own and tools ignore them. A shared convention for the meaning of <code>time</code> and the name of the second timestamp would help task extractors interpret both.</li>
 <li>OMOP 5.4 has no availability field either. For prediction work on OMOP data, document how each table's datetime was chosen.</li>
 <li>Choosing between moving events and adding a column is a modelling decision, not a formatting one. It deserves a sentence in every paper's data section.</li>
 </ul>
@@ -215,7 +223,7 @@ Train on MEDS: it is already a per-patient, time-sorted event stream, which is t
 <p><strong>Does MEDS prevent time leakage?</strong>
 Only as well as its time column. MEDS tasks use an as-of join on <code>time</code>: everything at or before the prediction time is visible. If a converter places a diagnosis at admission, a model predicting at hour six sees it. The current MIMIC_IV_MEDS ETL places diagnoses at discharge and lab results at their store time; check what your converter does.</p>
 <p><strong>How should I record when a fact became available?</strong>
-Either move the event to the time it became known (split collection and result into two events), which every MEDS tool handles, or keep the event time and add an <code>available_time</code> column, which keeps the clinical timeline but requires every downstream tool to filter on it. You can convert the second into the first with one rewrite before handing data to standard tools.</p>
+Use the MEDS time field for availability. MIMIC_IV_MEDS separates collection and reporting into two events. EHR2Trace v0.8.0 defaults to one result row with time for reporting and occurrence_time for collection.</p>
 <p><strong>Can I convert OMOP to MEDS losslessly?</strong>
 Mechanically yes (meds_etl does it), but MEDS inherits every decision the OMOP ETL made: when diagnoses are dated, which drug records exist, and whatever source detail was dropped. Information OMOP did not keep cannot be recovered downstream.</p>
 <h2>Sources</h2>
@@ -225,7 +233,7 @@ Mechanically yes (meds_etl does it), but MEDS inherits every decision the OMOP E
 <li><a href="https://github.com/OHDSI/MIMIC">OHDSI MIMIC ETL</a> (<code>lk_cond_diagnoses.sql</code>, <code>lk_drug.sql</code>, <code>lk_meas_labevents.sql</code>)</li>
 <li><a href="https://forums.ohdsi.org/t/drug-type-concept-id-values-from-drug-exposure-table-what-do-they-represent-is-there-overlap/12143">OHDSI forum: drug type concepts</a></li>
 <li><a href="https://arxiv.org/abs/2406.19653">ACES: Automatic Cohort Extraction System for Event-Stream Datasets</a> (ICLR 2025)</li>
-<li><a href="https://arxiv.org/abs/2609.38193">EHR2Trace</a> (leakage experiment and demo comparison) and its <a href="https://github.com/Yangxinyee/ehr2trace">repository</a></li>
+<li><a href="https://arxiv.org/abs/2609.38193">EHR2Trace</a> (leakage experiment and demo comparison) and its <a href="https://github.com/Yangxinyee/ehr2trace/tree/v0.8.0">v0.8.0 source code</a>. Software DOI · <a href="https://doi.org/10.5281/zenodo.25320453">10.5281/zenodo.25320453</a></li>
 </ul>
 <p>Earlier post: <a href="../mimic-iv-to-meds/">How to convert MIMIC-IV to MEDS</a>. Corrections are welcome as issues on the EHR2Trace repository.</p>
     </article>

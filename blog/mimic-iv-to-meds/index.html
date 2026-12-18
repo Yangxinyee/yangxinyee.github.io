@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How to Convert MIMIC-IV to MEDS: Three Open-Source Routes</title>
-    <meta name="description" content="Convert MIMIC-IV to MEDS (and OMOP CDM) with MIMIC_IV_MEDS, meds_etl or EHR2Trace: commands, a two-minute demo run, and how to avoid time leakage.">
+    <meta name="description" content="Convert MIMIC-IV to MEDS (and OMOP CDM) with MIMIC_IV_MEDS, meds_etl or EHR2Trace. Install v0.8.0 from PyPI and filter events by availability.">
     <meta name="author" content="Xinye Yang">
     <link rel="canonical" href="https://yangxinyee.github.io/blog/mimic-iv-to-meds/">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
@@ -12,19 +12,20 @@
     <link rel="stylesheet" href="../../css/blog.css?v=1">
     <meta property="og:type" content="article">
     <meta property="og:title" content="How to Convert MIMIC-IV to MEDS: Three Open-Source Routes and a Five-Minute Demo">
-    <meta property="og:description" content="How to convert MIMIC-IV to the MEDS format (and OMOP CDM): when to use MIMIC_IV_MEDS with MEDS-Extract, meds_etl, or EHR2Trace, with commands, the MIMIC-IV demo converted in about two minutes, and how to avoid time leakage with an availability time.">
+    <meta property="og:description" content="Compare three MIMIC-IV converters, install EHR2Trace v0.8.0 from PyPI and use MEDS time and occurrence_time to avoid time leakage.">
     <meta property="og:url" content="https://yangxinyee.github.io/blog/mimic-iv-to-meds/">
     <meta property="article:published_time" content="2026-10-16">
+    <meta property="article:modified_time" content="2026-12-18">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "How to Convert MIMIC-IV to MEDS: Three Open-Source Routes and a Five-Minute Demo",
-      "description": "How to convert MIMIC-IV to the MEDS format (and OMOP CDM): when to use MIMIC_IV_MEDS with MEDS-Extract, meds_etl, or EHR2Trace, with commands, the MIMIC-IV demo converted in about two minutes, and how to avoid time leakage with an availability time.",
+      "description": "Compare three MIMIC-IV converters, install EHR2Trace v0.8.0 from PyPI and use MEDS time and occurrence_time to avoid time leakage.",
       "url": "https://yangxinyee.github.io/blog/mimic-iv-to-meds/",
       "mainEntityOfPage": "https://yangxinyee.github.io/blog/mimic-iv-to-meds/",
       "datePublished": "2026-10-16",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "author": {
         "@type": "Person",
@@ -42,7 +43,7 @@
         {"@type": "Thing", "name": "Electronic health records"}
       ],
       "mentions": [
-        {"@type": "SoftwareSourceCode", "name": "EHR2Trace", "codeRepository": "https://github.com/Yangxinyee/ehr2trace"},
+        {"@type": "SoftwareSourceCode", "name": "EHR2Trace", "version": "0.8.0", "url": "https://yangxinyee.github.io/projects/ehr2trace/", "codeRepository": "https://github.com/Yangxinyee/ehr2trace", "identifier": "https://doi.org/10.5281/zenodo.25320453", "sameAs": ["https://pypi.org/project/ehr2trace/0.8.0/", "https://doi.org/10.5281/zenodo.25320453"]},
         {"@type": "SoftwareSourceCode", "name": "MIMIC_IV_MEDS", "codeRepository": "https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS"},
         {"@type": "SoftwareSourceCode", "name": "MEDS-Extract", "codeRepository": "https://github.com/mmcdermott/MEDS_extract"},
         {"@type": "SoftwareSourceCode", "name": "meds_etl", "codeRepository": "https://github.com/Medical-Event-Data-Standard/meds_etl"},
@@ -69,7 +70,7 @@
           "name": "Can I get MEDS and OMOP from MIMIC-IV at the same time?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. EHR2Trace builds both OMOP CDM 5.4 and MEDS 0.4 from one canonical event layer, so patient identity, time and unit decisions are made once and the two outputs agree. On the MIMIC-IV demo the conversion took about two minutes on a two-core GitHub Actions runner."
+            "text": "Yes. EHR2Trace builds both OMOP CDM 5.4 and MEDS 0.4 from one canonical event layer, so patient identity, time and unit decisions are made once and the two outputs agree. The PyPI package includes the MIMIC-IV demo configuration."
           }
         },
         {
@@ -77,7 +78,7 @@
           "name": "How do I avoid time leakage when building prediction tasks from MIMIC-IV?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use when each fact became available, not only when the event happened. Diagnoses in MIMIC-IV are coded at discharge, so attaching them to the admission time lets a model see the future. EHR2Trace stores an available_time column on every MEDS row; filter on available_time <= prediction time when building inputs."
+            "text": "Use when each fact became available, not only when the event happened. Diagnoses in MIMIC-IV are coded at discharge, so attaching them to the admission time lets a model see the future. In the default EHR2Trace v0.8.0 MEDS export, keep timed rows whose time field falls at or before the prediction cutoff. Use occurrence_time for the clinical timeline."
           }
         },
         {
@@ -97,10 +98,10 @@
     <nav class="crumbs"><a href="../../">Xinye Yang</a> / <a href="../">Blog</a></nav>
     <header>
         <h1>How to Convert MIMIC-IV to MEDS: Three Open-Source Routes and a Five-Minute Demo</h1>
-        <p class="venue">Xinye Yang · <time datetime="2026-10-16">October 16, 2026</time> · 7 min read</p>
+        <p class="venue">Xinye Yang · <time datetime="2026-10-16">October 16, 2026</time> · Updated <time datetime="2026-12-18">December 18, 2026</time> · 7 min read</p>
     </header>
     <article>
-<p><strong>TL;DR.</strong> There are three maintained open-source ways to turn MIMIC-IV into <a href="https://medical-event-data-standard.github.io/">MEDS</a>, the Medical Event Data Standard used for EHR foundation models. If you only need MEDS, use <a href="https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS">MIMIC_IV_MEDS</a>, the MEDS community's own ETL: one command. If you already have MIMIC-IV 2.2 or an OMOP database, <a href="https://github.com/Medical-Event-Data-Standard/meds_etl">meds_etl</a> converts either. If you need MEDS and OMOP together, a link from every event back to its source row, or a separate time for when each fact became available, use <a href="https://github.com/Yangxinyee/ehr2trace">EHR2Trace</a>, which I wrote with colleagues. Below are the commands for each, and a full EHR2Trace run on the open MIMIC-IV demo that converts in about two minutes.</p>
+<p><strong>TL;DR.</strong> There are three maintained open-source ways to turn MIMIC-IV into <a href="https://medical-event-data-standard.github.io/">MEDS</a>, the Medical Event Data Standard used for EHR foundation models. If you only need MEDS, use <a href="https://github.com/Medical-Event-Data-Standard/MIMIC_IV_MEDS">MIMIC_IV_MEDS</a>, the MEDS community's own ETL: one command. If you already have MIMIC-IV 2.2 or an OMOP database, <a href="https://github.com/Medical-Event-Data-Standard/meds_etl">meds_etl</a> converts either. If you need MEDS and OMOP together, a link from every event back to its source row, or a separate time for when each fact became available, use <a href="https://github.com/Yangxinyee/ehr2trace">EHR2Trace</a>, which I wrote with colleagues. Below are the commands for each, including a walkthrough of the open MIMIC-IV demo with EHR2Trace v0.8.0.</p>
 <hr />
 <h2>What MEDS looks like</h2>
 <p>A MEDS dataset is a folder of Parquet shards in which each row is one event for one subject: <code>subject_id</code>, <code>time</code>, <code>code</code> and, when there is one, <code>numeric_value</code>. A <code>metadata/</code> folder describes the codes, the dataset and the train, tuning and held-out splits. Every subject's events sit in one shard, sorted by time. The format is deliberately minimal, so tools that read it (task extraction, tokenizers, foundation-model training code) work on any dataset converted to it.</p>
@@ -124,17 +125,19 @@ meds_etl_omop   /path/to/omop_csvs     /path/to/output      # any OMOP CDM expor
 </code></pre>
 <p>The OMOP converter is the useful part if your institution already runs an OMOP database: you get MEDS without writing a source-specific ETL. Per its README, the MIMIC converter supports MIMIC-IV 2.2 only.</p>
 <h2>Route 3: EHR2Trace, MEDS and OMOP from one layer</h2>
-<p>EHR2Trace first builds a canonical layer of patient events, then writes OMOP CDM 5.4 and MEDS 0.4 from it, so identity, time and unit decisions are made once and both outputs agree. Every MEDS row keeps the source table and row IDs it came from, and an <code>available_time</code> next to <code>time</code>. After writing, it validates what it wrote.</p>
-<pre><code class="language-bash">git clone https://github.com/Yangxinyee/ehr2trace &amp;&amp; cd ehr2trace
-python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.lock -e ".[dev]"
+<p>EHR2Trace first builds a canonical layer of patient events, then writes OMOP CDM 5.4 and MEDS 0.4 from it, so identity, time and unit decisions are made once and both outputs agree. Each MEDS row links to its source records. By default, <code>time</code> tells you when a fact became available and <code>occurrence_time</code> tells you when the event happened.</p>
+<p>Start in an empty directory with Python 3.11 or later and <code>wget</code>. The <a href="https://pypi.org/project/ehr2trace/0.8.0/">EHR2Trace v0.8.0</a> package on PyPI includes the preparation command and the dataset configuration. This example uses the public 100-patient demo.</p>
+<pre><code class="language-bash">python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install ehr2trace==0.8.0
+
 wget -r -N -c -np -nH --cut-dirs=1 -P data https://physionet.org/files/mimic-iv-demo/2.2/
-python3 tools/prepare_mimiciv.py --mimic-root data/mimic-iv-demo/2.2 --out prepared/mimiciv
-export MIMICIV_DATA_ROOT=$PWD/prepared EHR_WORK_ROOT=$PWD/work OFFLINE_MODE=1
+ehr2trace prepare mimiciv --mimic-root data/mimic-iv-demo/2.2 --out prepared/mimiciv
+export MIMICIV_DATA_ROOT="$PWD/prepared" EHR_WORK_ROOT="$PWD/work" OFFLINE_MODE=1
 for step in inspect ingest identity canonical omop meds validate; do
-  .venv/bin/ehr2trace $step -d datasets/mimiciv.yaml
-done
-</code></pre>
-<p>The repository runs exactly this on every push. Timings from one of those runs, on a standard two-core GitHub Actions runner:</p>
+  ehr2trace "$step" -d mimiciv || break
+done</code></pre>
+<p>These timings and row counts come from an earlier run on a two-core GitHub Actions runner documented in October 2026. They give a sense of the work involved. The <a href="https://github.com/Yangxinyee/ehr2trace/blob/v0.8.0/CHANGELOG.md">v0.8.0 release</a> changed how MIMIC-IV rows are ordered and timestamped.</p>
 <table>
 <thead>
 <tr><th>Step</th><th>What it does</th><th>Time</th></tr>
@@ -150,24 +153,34 @@ done
 <tr><td>validate</td><td>check the written OMOP and MEDS files</td><td>6 s</td></tr>
 </tbody>
 </table>
-<p>The MEDS output has 971,550 events for 100 subjects and 6,529 codes, split 77 / 10 / 13 into train, tuning and held-out. The OMOP output has 788,079 measurement rows, 87,082 drug exposures and 4,506 condition occurrences, among others.</p>
-<p>Two things in the run are worth knowing before you rely on it:</p>
+<p>In that run, the MEDS output had 971,550 events for 100 subjects and 6,529 codes, split 77 / 10 / 13 into train, tuning and held-out. The OMOP output had 788,079 measurement rows, 87,082 drug exposures and 4,506 condition occurrences, among others.</p>
+<p>When you read the v0.8.0 validation report, check two things.</p>
 <ul>
 <li><strong>Concept IDs are 0 until you install a vocabulary.</strong> The repository ships no SNOMED, LOINC or RxNorm. Download them from <a href="https://athena.ohdsi.org/">Athena</a> and set <code>OMOP_VOCAB_DIR</code>; until then every source value is kept and every term goes to a review queue rather than being mapped silently. For OHDSI analyses that need high concept coverage on MIMIC-IV today, the official OHDSI MIMIC ETL maps far more.</li>
-<li><strong>One check fails on MIMIC-IV, on purpose.</strong> The default <code>validate</code> run reports 43 passed, 10 skipped and 1 failed; <code>validate --all</code>, which adds one slower check that rereads every source file, runs all 55 and reports 44 passed. The failure says five lab codes mix units with no conversion between them; MCHC (item 51249), for example, appears in both g/L and %. The converter reports this rather than picking one.</li>
+<li><strong>Check the reported unit mixtures.</strong> The v0.8.0 demo run reported 44 checks passed, 10 skipped and no failures. The MIMIC-IV configuration declares five codes with known unit mixtures and limits the share of the secondary unit. The validator reports the observed share and checks it against the limit.</li>
 </ul>
-<p>To follow one patient from raw rows to the outputs: <code>ehr2trace trace -d datasets/mimiciv.yaml --patient &lt;key&gt;</code>.</p>
+<p>To follow one patient from source rows to the outputs, replace <code>PATIENT_KEY</code> in <code>ehr2trace trace -d mimiciv --patient PATIENT_KEY</code> with a key from the converted dataset.</p>
 <h2>The time column you will want later</h2>
 <p>MIMIC-IV records many facts after the event they describe. Diagnosis codes are assigned at discharge; a lab is collected at one time and resulted at another. If a diagnosis is placed at the admission time, a model asked to predict at hour six can see what was only known at discharge. On the full MIMIC-IV, in-hospital mortality prediction six hours after admission scored AUROC 0.965 with diagnoses back-filled to admission, 0.829 with inputs restricted to what was available at the time, and 0.642 when the back-filled model was tested on the realistic inputs.</p>
-<p>EHR2Trace writes <code>available_time</code> on every MEDS row; in the demo, 71% of events have an availability later than their event time. When you build model inputs, filter on it:</p>
-<pre><code class="language-python">import polars as pl
+<p>Suppose a sample is collected at 09:00 and the lab reports the result at 11:00. A model predicting at 10:00 must exclude the result. In the default v0.8.0 export, <code>occurrence_time</code> is 09:00 and <code>time</code> is 11:00. Filter on <code>time</code> to build the history.</p>
+<p>The following example uses an illustrative UTC cutoff. Replace it with your prediction time. The filter keeps static rows with a null timestamp and includes events reported exactly at the cutoff.</p>
+<pre><code class="language-python">from datetime import datetime
+from pathlib import Path
+import json
+import polars as pl
 
-events = pl.scan_parquet("work/mimiciv/meds/data/**/*.parquet")
-as_of = events.filter(
-    pl.col("available_time").is_null() | (pl.col("available_time") &lt;= prediction_time)
-)
+meds = Path("work/mimiciv/meds")
+metadata = json.loads((meds / "metadata/dataset.json").read_text())
+if metadata.get("time_clock") != "available":
+    raise ValueError("This example requires the default v0.8.0 availability clock")
+
+prediction_time = datetime(2150, 1, 1, 10)  # UTC, stored without a zone
+events = pl.scan_parquet(str(meds / "data/**/*.parquet"))
+t = pl.col("time")
+as_of = events.filter(t.is_null() | (t &lt;= prediction_time))
+print(as_of.select(pl.len()).collect())
 </code></pre>
-<p>Whatever converter you use, check how it times diagnoses and results before you train on its output.</p>
+<p><strong>Upgrading from 0.7?</strong> Rebuild the MEDS layer. Under the default clock, <code>available_time</code> is a deprecated alias of <code>time</code> for one release. If you configured <code>meds.time_clock: occurrence</code>, use the <a href="../omop-vs-meds-patient-world-models/#availability">clock-aware example</a> instead.</p>
 <h2>Which one to use</h2>
 <table>
 <thead>
@@ -180,14 +193,14 @@ as_of = events.filter(
 <tr><td>MEDS and OMOP together, row-level lineage, availability times, or a local hospital export rather than MIMIC</td><td>EHR2Trace</td></tr>
 </tbody>
 </table>
-<p>EHR2Trace is research software from one team (v0.7.0), and its paper is a preprint. The comparison above is drawn from each project's public documentation; corrections are welcome as issues on the <a href="https://github.com/Yangxinyee/ehr2trace">EHR2Trace repository</a>.</p>
+<p>The software DOI for <a href="../../projects/ehr2trace/">EHR2Trace v0.8.0</a> is <a href="https://doi.org/10.5281/zenodo.25320453">10.5281/zenodo.25320453</a>. The <a href="../../papers/ehr2trace/">paper</a> is a preprint. The comparison above is drawn from each project's public documentation; corrections are welcome as issues on the <a href="https://github.com/Yangxinyee/ehr2trace">EHR2Trace repository</a>.</p>
 <h2>FAQ</h2>
 <p><strong>What is the fastest way to convert MIMIC-IV to MEDS?</strong>
 Install the MIMIC_IV_MEDS package and run <code>meds-extract-run spec=MIMIC-IV output_dir=...</code>. It is the MEDS community's own MIMIC-IV ETL, built on MEDS-Extract. Add <code>dataset_key=demo</code> to convert the open 100-patient demo without PhysioNet credentials.</p>
 <p><strong>Can I get MEDS and OMOP from MIMIC-IV at the same time?</strong>
-Yes. EHR2Trace builds both OMOP CDM 5.4 and MEDS 0.4 from one canonical event layer, so patient identity, time and unit decisions are made once and the two outputs agree. On the MIMIC-IV demo the conversion took about two minutes on a two-core GitHub Actions runner.</p>
+Yes. EHR2Trace builds both OMOP CDM 5.4 and MEDS 0.4 from one canonical event layer, so patient identity, time and unit decisions are made once and the two outputs agree. The PyPI package includes the MIMIC-IV demo configuration.</p>
 <p><strong>How do I avoid time leakage when building prediction tasks from MIMIC-IV?</strong>
-Use when each fact became available, not only when the event happened. Diagnoses in MIMIC-IV are coded at discharge, so attaching them to the admission time lets a model see the future. EHR2Trace stores an <code>available_time</code> column on every MEDS row; filter on <code>available_time &lt;= prediction time</code> when building inputs.</p>
+Use when each fact became available, not only when the event happened. Diagnoses in MIMIC-IV are coded at discharge, so attaching them to the admission time lets a model see the future. In the default EHR2Trace v0.8.0 MEDS export, keep timed rows whose time field falls at or before the prediction cutoff. Use occurrence_time for the clinical timeline.</p>
 <p><strong>Do I need PhysioNet credentials to try this?</strong>
 Not for the MIMIC-IV demo (100 patients, Open Data Commons licence). The full MIMIC-IV release requires a credentialed PhysioNet account and the data use agreement.</p>
     </article>

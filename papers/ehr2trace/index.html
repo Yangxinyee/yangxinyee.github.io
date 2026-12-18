@@ -32,6 +32,8 @@
         "value": "10.48550/arXiv.2609.38193"
       },
       "datePublished": "2026-09-18",
+      "dateModified": "2026-12-18",
+      "about": {"@type": "SoftwareSourceCode", "name": "EHR2Trace", "version": "0.8.0", "url": "https://yangxinyee.github.io/projects/ehr2trace/", "codeRepository": "https://github.com/Yangxinyee/ehr2trace", "identifier": "https://doi.org/10.5281/zenodo.25320453", "sameAs": ["https://pypi.org/project/ehr2trace/0.8.0/", "https://doi.org/10.5281/zenodo.25320453"]},
       "author": [
         {
           "@type": "Person",
@@ -127,6 +129,14 @@
     </section>
 
     <section>
+        <h2>Software and data formats</h2>
+        <p>Install <a href="https://pypi.org/project/ehr2trace/0.8.0/">EHR2Trace v0.8.0</a> from PyPI with Python 3.11 or later. The package includes the <code>ehr2trace</code> command and the configuration for the <a href="../../blog/mimic-iv-to-meds/">MIMIC-IV demo</a>.</p>
+        <pre><code>python -m pip install ehr2trace==0.8.0</code></pre>
+        <p>In the default MEDS export, <code>time</code> is when the information became available and <code>occurrence_time</code> is when the event happened. See the <a href="https://github.com/Yangxinyee/ehr2trace/blob/v0.8.0/CHANGELOG.md">v0.8.0 release notes</a> before using data converted with an earlier version.</p>
+        <p>Software DOI for v0.8.0 · <a href="https://doi.org/10.5281/zenodo.25320453">10.5281/zenodo.25320453</a> · <a href="../../projects/ehr2trace/#cite">Software BibTeX and all versions</a></p>
+    </section>
+
+    <section>
         <h2>Key points</h2>
         <ul><li>Converts heterogeneous EHR sources into one set of canonical patient events, exported to OMOP CDM 5.4 and MEDS, with every event linked to its source rows.</li><li>Stores event time and information-availability time separately, and keeps medication orders, dispensing and administration as distinct records.</li><li>Across three clinical datasets (JHU-CTPE, MIMIC-IV and CU-CTPA) it converted 846.4 million canonical events; every applicable validation check passed except one unit-consistency check on MIMIC-IV.</li><li>The 55-check suite detected all 28 injected faults; without its 21 cross-layer checks, detection dropped to 13 of 28. The OHDSI Data Quality Dashboard detected 5 of the 9 faults that reach OMOP.</li><li>Four execution configurations produced 60 byte-identical artifacts on synthetic data.</li><li>On a MIMIC-IV mortality-proxy task, backdating diagnoses to admission raised held-out AUROC from 0.829 to 0.965 at six hours; the backdated model scored 0.642 on availability-filtered histories.</li></ul>
     </section>
@@ -138,8 +148,8 @@
     </section>
 
     <section id="cite">
-        <h2>Citation</h2>
-        <p>Xinye Yang, Yuli Wang, Cheng Ting Lin, Harrison Bai. EHR2Trace: Auditable EHR Data Infrastructure for Patient World Models and Clinical Agents. arXiv preprint arXiv:2609.38193 (2026). https://doi.org/10.48550/arXiv.2609.38193</p>
+        <h2>Paper citation</h2>
+        <p>Xinye Yang, Yuli Wang, Cheng Ting Lin, Harrison Bai. EHR2Trace: Auditable EHR Data Infrastructure for Patient World Models and Clinical Agents. arXiv preprint arXiv:2609.38193 (2026). <a href="https://doi.org/10.48550/arXiv.2609.38193">10.48550/arXiv.2609.38193</a></p>
         <pre><code>@article{yang2026ehr2trace,
   title   = {{EHR2Trace}: Auditable {EHR} Data Infrastructure for Patient World Models and Clinical Agents},
   author  = {Yang, Xinye and Wang, Yuli and Lin, Cheng Ting and Bai, Harrison},

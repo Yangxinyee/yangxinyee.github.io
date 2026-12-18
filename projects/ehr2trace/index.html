@@ -32,8 +32,10 @@
       "programmingLanguage": "Python",
       "runtimePlatform": "Python 3.11+",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "version": "0.7.0",
-      "dateModified": "2026-09-21",
+      "version": "0.8.0",
+      "dateModified": "2026-12-18",
+      "identifier": "https://doi.org/10.5281/zenodo.25320453",
+      "sameAs": ["https://pypi.org/project/ehr2trace/0.8.0/", "https://doi.org/10.5281/zenodo.25320453"],
       "keywords": ["OMOP CDM", "MEDS", "electronic health records", "ETL", "data lineage", "data provenance", "ETL validation", "temporal leakage", "clinical machine learning", "patient world models", "MIMIC-IV"],
       "author": [
         {"@type": "Person", "name": "Xinye Yang", "url": "https://yangxinyee.github.io/", "sameAs": ["https://orcid.org/0009-0004-3143-4263", "https://github.com/Yangxinyee"]},
@@ -65,7 +67,7 @@
         {"@type": "Question", "name": "How is EHR2Trace different from the OHDSI MIMIC-IV to OMOP ETL?", "acceptedAnswer": {"@type": "Answer", "text": "The OHDSI MIMIC ETL converts MIMIC-IV only, into OMOP, on Google BigQuery, and ships curated custom concept mappings, so it maps far more rows to concepts. EHR2Trace is configured for any delimited or spreadsheet export, writes OMOP and MEDS, and keeps row-level lineage in the published output."}},
         {"@type": "Question", "name": "Can I try EHR2Trace without credentialed data access?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs unchanged on the openly licensed MIMIC-IV demonstration subset (100 patients) in a few minutes on a laptop, and the same conversion runs in CI on every push."}},
         {"@type": "Question", "name": "Does EHR2Trace use large language models to convert data?", "acceptedAnswer": {"@type": "Answer", "text": "No. A language model never parses dates, numbers or table structure, never invents a concept ID and never writes to an output layer. An optional local model can rank terminology candidates for a human reviewer, and whether that helps is measured against confirmed decisions."}},
-        {"@type": "Question", "name": "How do I cite EHR2Trace?", "acceptedAnswer": {"@type": "Answer", "text": "Cite the paper: Xinye Yang, Yuli Wang, Cheng Ting Lin, Harrison Bai. EHR2Trace: Auditable EHR Data Infrastructure for Patient World Models and Clinical Agents. arXiv:2609.38193, 2026. https://doi.org/10.48550/arXiv.2609.38193. To cite a specific software version, use CITATION.cff in the repository."}}
+        {"@type": "Question", "name": "How do I cite EHR2Trace?", "acceptedAnswer": {"@type": "Answer", "text": "Cite the paper: Xinye Yang, Yuli Wang, Cheng Ting Lin, Harrison Bai. EHR2Trace: Auditable EHR Data Infrastructure for Patient World Models and Clinical Agents. arXiv:2609.38193, 2026. https://doi.org/10.48550/arXiv.2609.38193. The software DOI for v0.8.0 is 10.5281/zenodo.25320453. The DOI for all versions is 10.5281/zenodo.23430726."}}
       ]
     }
     </script>
@@ -74,18 +76,18 @@
 <main class="paper post">
     <nav class="crumbs"><a href="../../">Xinye Yang</a> / Projects / EHR2Trace</nav>
     <header>
-        <div class="badges"><span class="badge">Open source</span><span class="badge">Apache-2.0</span><span class="badge">Python 3.11+</span><span class="badge">OMOP CDM 5.4</span><span class="badge">MEDS 0.4</span><span class="badge">v0.7.0</span></div>
+        <div class="badges"><span class="badge">Open source</span><span class="badge">Apache-2.0</span><span class="badge">Python 3.11+</span><span class="badge">OMOP CDM 5.4</span><span class="badge">MEDS 0.4</span><span class="badge">v0.8.0</span></div>
         <h1>EHR2Trace: auditable EHR conversion to OMOP CDM and MEDS</h1>
         <p class="authors"><strong>Xinye Yang</strong>, Yuli Wang, Cheng Ting Lin, Harrison Bai</p>
         <p class="venue">University of Colorado Anschutz School of Medicine · Johns Hopkins University School of Medicine</p>
-        <div class="links"><a class="btn" href="../../papers/ehr2trace/">Paper (arXiv:2609.38193)</a><a class="btn" href="https://github.com/Yangxinyee/ehr2trace" target="_blank" rel="noreferrer">Code on GitHub</a><a class="btn" href="https://github.com/Yangxinyee/ehr2trace/blob/main/docs/FAULT_CATALOGUE.md" target="_blank" rel="noreferrer">Fault catalogue</a><a class="btn" href="https://github.com/Yangxinyee/ehr2trace/tree/main/experiments" target="_blank" rel="noreferrer">Experiments</a><a class="btn" href="../../blog/ehr-data-lineage/">Blog: data lineage</a><a class="btn btn-quiet" href="#cite">Cite</a></div>
+        <div class="links"><a class="btn" href="../../papers/ehr2trace/">Paper (arXiv:2609.38193)</a><a class="btn" href="https://github.com/Yangxinyee/ehr2trace" target="_blank" rel="noreferrer">Code on GitHub</a><a class="btn" href="https://pypi.org/project/ehr2trace/0.8.0/">PyPI</a><a class="btn" href="https://doi.org/10.5281/zenodo.25320453">Software DOI</a><a class="btn" href="https://github.com/Yangxinyee/ehr2trace/blob/main/docs/FAULT_CATALOGUE.md" target="_blank" rel="noreferrer">Fault catalogue</a><a class="btn" href="https://github.com/Yangxinyee/ehr2trace/tree/main/experiments" target="_blank" rel="noreferrer">Experiments</a><a class="btn" href="../../blog/ehr-data-lineage/">Blog: data lineage</a><a class="btn btn-quiet" href="#cite">Cite</a></div>
     </header>
 
     <article>
     <section>
         <h2>TL;DR</h2>
-        <p class="tldr">EHR2Trace converts hospital EHR exports into OMOP CDM 5.4 and MEDS 0.4 from one canonical layer of patient events. Every published row links back to the source rows it came from, event time and information-availability time are stored separately, and 55 checks run on the saved outputs. Where the data can't answer a question, the converter stops and says so instead of guessing. It is built for preparing patient histories for patient world models, clinical agents and offline reinforcement learning.</p>
-        <p class="tldr-zh" lang="zh-CN">中文简介：EHR2Trace 是一个开源工具，把医院 EHR 导出数据从同一个规范事件层同时转换为 OMOP CDM 5.4 和 MEDS 0.4。每条输出记录都能追溯到来源行；事件发生时间与信息可得时间分开存储，避免时间泄漏；55 项检查直接校验落盘结果；数据回答不了的问题会阻断运行，不做猜测。面向患者世界模型、临床智能体和离线强化学习的训练数据准备。</p>
+        <p class="tldr">EHR2Trace converts hospital EHR exports into OMOP CDM 5.4 and MEDS 0.4 from one canonical layer of patient events. Every published row links back to the source rows it came from, event time and information-availability time are stored separately, and a suite of 55 checks validates the saved outputs. Where the data can't answer a question, the converter stops and says so instead of guessing. It is built for preparing patient histories for patient world models, clinical agents and offline reinforcement learning.</p>
+        <p class="tldr-zh" lang="zh-CN">中文简介：EHR2Trace 是一个开源工具，把医院 EHR 导出数据从同一个规范事件层同时转换为 OMOP CDM 5.4 和 MEDS 0.4。每条输出记录都能追溯到来源行；事件发生时间与信息可得时间分开存储，避免时间泄漏；校验套件包含 55 项针对落盘结果的检查；数据回答不了的问题会阻断运行，不做猜测。面向患者世界模型、临床智能体和离线强化学习的训练数据准备。</p>
     </section>
 
     <section>
@@ -93,7 +95,7 @@
         <ul>
             <li><strong>One canonical layer, two targets.</strong> OMOP and MEDS are each derived from the same canonical events, not one from the other, so identity, time and unit decisions are made once.</li>
             <li><strong>Row-level lineage.</strong> Every canonical, OMOP and MEDS record carries a <code>source_row_id</code>; OMOP adds an <code>etl_audit</code> lineage table. <code>ehr2trace trace --patient &lt;key&gt;</code> follows one patient through every layer.</li>
-            <li><strong>Two clocks per event.</strong> Clinical time and the time the information became available are stored separately, so a downstream episode builder can avoid temporal leakage.</li>
+            <li><strong>Two clocks per event.</strong> In the default v0.8.0 MEDS export, <code>time</code> records when a fact became available. For a lab result, <code>occurrence_time</code> records when the sample was collected. Both timestamps use UTC.</li>
             <li><strong>Medication actions stay distinct.</strong> Orders, pharmacy dispensing and administration are separate records.</li>
             <li><strong>No guessing.</strong> <code>inspect</code> lists blockers such as an unknown source timezone and exits non-zero until they're answered in configuration. Uncertain values go to quarantine or a review queue.</li>
             <li><strong>Reproducible by hash.</strong> Outputs are content-addressed by input, configuration and code version; four concurrency settings produce one digest.</li>
@@ -128,7 +130,7 @@ omop/ (DuckDB)          meds/ (Parquet shards + metadata)
 
     <section id="comparison">
         <h2>Comparison with other EHR converters</h2>
-        <p class="disclosure">I wrote EHR2Trace, so read this table with that in mind. It is based on each project's public README and repository as of September 2026. If something is wrong or out of date, please <a href="https://github.com/Yangxinyee/ehr2trace/issues" target="_blank" rel="noreferrer">open an issue</a> and I'll correct it.</p>
+        <p class="disclosure">I wrote EHR2Trace, so read this table with that in mind. The EHR2Trace column describes v0.8.0. The other columns reflect public documentation from September 2026. If something is wrong or out of date, please <a href="https://github.com/Yangxinyee/ehr2trace/issues" target="_blank" rel="noreferrer">open an issue</a> and I'll correct it.</p>
         <div class="table-wrap">
         <table>
             <thead>
@@ -143,14 +145,14 @@ omop/ (DuckDB)          meds/ (Parquet shards + metadata)
                 <tr><td>Order / dispense / administration kept distinct</td><td class="y">Yes, by design</td><td colspan="3">Depends on configuration</td><td>Drug type concept per row</td></tr>
                 <tr><td>Checks on the published output</td><td class="y">55, incl. cross-layer; 28 injected faults gated in CI</td><td>Unit and integration tests of the pipeline</td><td>Unit tests</td><td>Not documented</td><td>Unit tests and QA metrics; DQD-compatible</td></tr>
                 <tr><td>Stops on unanswered questions</td><td class="y">Yes (<code>inspect</code> blockers)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-                <tr><td>Maturity</td><td>New (v0.7.0), one team, not yet on PyPI</td><td class="y">Established: on PyPI, docs site, Zenodo DOI</td><td>On PyPI</td><td>Research group tool</td><td class="y">Official OHDSI ETL, works with ATLAS and DQD</td></tr>
+                <tr><td>Maturity</td><td>v0.8.0 on <a href="https://pypi.org/project/ehr2trace/0.8.0/">PyPI</a>, <a href="https://doi.org/10.5281/zenodo.25320453">Zenodo DOI</a></td><td class="y">Established: on PyPI, docs site, Zenodo DOI</td><td>On PyPI</td><td>Research group tool</td><td class="y">Official OHDSI ETL, works with ATLAS and DQD</td></tr>
                 <tr><td>License</td><td>Apache-2.0</td><td>MIT</td><td>Apache-2.0</td><td>MIT</td><td>Apache-2.0</td></tr>
             </tbody>
         </table>
         </div>
 
         <h3>Measured on the same data: MIMIC-IV demo (100 patients)</h3>
-        <p>The feature table above comes from documentation. This one comes from reading the files. For the two baselines I used the conversions their own maintainers published for the open MIMIC-IV demonstration subset, so nothing depends on me running someone else's tool well. The script is <a href="https://github.com/Yangxinyee/ehr2trace/blob/main/experiments/run_converter_comparison.py" target="_blank" rel="noreferrer"><code>run_converter_comparison.py</code></a>.</p>
+        <p>These measurements come from the original comparison, before v0.8.0 changed the MIMIC-IV availability rules and source row IDs. For the two baselines I used the conversions their own maintainers published for the open MIMIC-IV demonstration subset, so nothing depends on me running someone else's tool well. The script is <a href="https://github.com/Yangxinyee/ehr2trace/blob/main/experiments/run_converter_comparison.py" target="_blank" rel="noreferrer"><code>run_converter_comparison.py</code></a>.</p>
         <div class="table-wrap">
         <table>
             <thead>
@@ -179,23 +181,25 @@ omop/ (DuckDB)          meds/ (Parquet shards + metadata)
 
     <section>
         <h2>Try it on open data</h2>
-        <p>The MIMIC-IV demonstration subset is openly licensed and needs no credential. This takes a few minutes on a laptop.</p>
-<pre><code>git clone https://github.com/Yangxinyee/ehr2trace && cd ehr2trace
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.lock -e ".[dev]"
+        <p>Install <a href="https://pypi.org/project/ehr2trace/0.8.0/">EHR2Trace v0.8.0</a> from PyPI in an empty directory with Python 3.11 or later and <code>wget</code>. The package includes the MIMIC-IV configuration and preparation command. The public demo covers 100 patients and requires no credentials.</p>
+<pre><code class="language-bash">python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install ehr2trace==0.8.0
+
 wget -r -N -c -np -nH --cut-dirs=1 -P data https://physionet.org/files/mimic-iv-demo/2.2/
-python3 tools/prepare_mimiciv.py --mimic-root data/mimic-iv-demo/2.2 --out prepared/mimiciv
-export MIMICIV_DATA_ROOT=$PWD/prepared EHR_WORK_ROOT=$PWD/work OFFLINE_MODE=1
+ehr2trace prepare mimiciv --mimic-root data/mimic-iv-demo/2.2 --out prepared/mimiciv
+export MIMICIV_DATA_ROOT="$PWD/prepared" EHR_WORK_ROOT="$PWD/work" OFFLINE_MODE=1
 for step in inspect ingest identity canonical omop meds validate; do
-  .venv/bin/ehr2trace $step -d datasets/mimiciv.yaml
-done
-.venv/bin/ehr2trace trace -d datasets/mimiciv.yaml --patient &lt;key&gt;</code></pre>
+  ehr2trace "$step" -d mimiciv || break
+done</code></pre>
+        <p>See the <a href="../../blog/mimic-iv-to-meds/">MIMIC-IV tutorial</a> for the validation report and an example of filtering events at prediction time.</p>
+        <p><strong>Upgrading from 0.7?</strong> Rebuild the MEDS layer. The default export now sorts rows by availability. The deprecated <code>available_time</code> duplicates <code>time</code> under this default for one release. See the <a href="https://github.com/Yangxinyee/ehr2trace/blob/v0.8.0/CHANGELOG.md">migration notes</a> for the optional occurrence clock.</p>
     </section>
 
     <section>
         <h2>Limitations</h2>
         <ul>
-            <li>Research software from one team, at v0.7.0. Not yet on PyPI; install from source.</li>
+            <li>Some sources record only the event time. EHR2Trace uses that time as an estimate of availability and flags the event with <code>AVAILABILITY_ASSUMED</code>.</li>
             <li>OMOP concept coverage depends on the vocabulary you install from Athena and on reviewed decisions, and starts low on a new site (see above).</li>
             <li>Full MIMIC-IV converts on 48 cores and 251 GB of memory; the demo subset runs on a laptop.</li>
             <li>Episodes, rewards and models are downstream of EHR2Trace and not included.</li>
@@ -205,16 +209,17 @@ done
 
     <section id="cite">
         <h2>Citation</h2>
-        <p>Xinye Yang, Yuli Wang, Cheng Ting Lin, Harrison Bai. EHR2Trace: a deterministic converter from local EHR exports to OMOP CDM 5.4 and MEDS, with row-level lineage and an executable correctness contract. Version 0.7.0, 2026. https://github.com/Yangxinyee/ehr2trace</p>
+        <p>Xinye Yang, Yuli Wang, Cheng Ting Lin, Harrison Bai. EHR2Trace: a deterministic converter from local EHR exports to OMOP CDM 5.4 and MEDS, with row-level lineage and an executable correctness contract. Version 0.8.0, 2026. Zenodo. <a href="https://doi.org/10.5281/zenodo.25320453">10.5281/zenodo.25320453</a></p>
 <pre><code>@software{yang2026ehr2trace,
   author  = {Yang, Xinye and Wang, Yuli and Lin, Cheng Ting and Bai, Harrison},
   title   = {{EHR2Trace}: a deterministic converter from local {EHR} exports to {OMOP CDM} 5.4 and {MEDS}, with row-level lineage and an executable correctness contract},
-  version = {0.7.0},
+  version = {0.8.0},
   year    = {2026},
-  url     = {https://github.com/Yangxinyee/ehr2trace},
+  doi     = {10.5281/zenodo.25320453},
+  url     = {https://doi.org/10.5281/zenodo.25320453},
   license = {Apache-2.0}
 }</code></pre>
-        <p class="note">The BibTeX above cites the software. Most uses should cite the paper instead: see the <a href="../../papers/ehr2trace/#cite">paper page</a> for its BibTeX.</p>
+        <p class="note">The BibTeX above identifies v0.8.0. Use <a href="https://doi.org/10.5281/zenodo.23430726">10.5281/zenodo.23430726</a> to reference the software across all versions. The <a href="../../papers/ehr2trace/#cite">paper</a> has its own citation.</p>
     </section>
 
     <section>
@@ -224,12 +229,12 @@ done
         <details><summary>How is it different from the OHDSI MIMIC-IV to OMOP ETL?</summary><p>The OHDSI ETL converts MIMIC-IV only, into OMOP, on Google BigQuery, and ships curated custom mappings, so it maps far more rows to concepts. EHR2Trace is configured for any delimited or spreadsheet export, writes OMOP and MEDS, and keeps row-level lineage in the published output.</p></details>
         <details><summary>Can I try it without credentialed data access?</summary><p>Yes. It runs unchanged on the openly licensed MIMIC-IV demonstration subset (100 patients) in a few minutes on a laptop, and the same conversion runs in CI on every push.</p></details>
         <details><summary>Does it use large language models to convert data?</summary><p>No. A language model never parses dates, numbers or table structure, never invents a concept ID and never writes to an output layer. An optional local model can rank terminology candidates for a human reviewer, and whether that helps is measured against confirmed decisions.</p></details>
-        <details><summary>How do I cite it?</summary><p>Cite the paper, arXiv:2609.38193 (BibTeX on the <a href="../../papers/ehr2trace/#cite">paper page</a>). To cite a specific software version, use the BibTeX above or CITATION.cff in the repository.</p></details>
+        <details><summary>How do I cite it?</summary><p>Cite the paper, arXiv:2609.38193 (BibTeX on the <a href="../../papers/ehr2trace/#cite">paper page</a>). The <a href="#cite">software citation</a> gives the DOI for v0.8.0 and the DOI for all versions.</p></details>
     </section>
     </article>
 
     <footer>
-        <p><a href="../../">Xinye Yang (Charlie)</a> · <a href="https://orcid.org/0009-0004-3143-4263" target="_blank" rel="noreferrer">ORCID</a> · <a href="https://scholar.google.com/citations?user=xEgmvx4AAAAJ" target="_blank" rel="noreferrer">Google Scholar</a> · <a href="https://github.com/Yangxinyee" target="_blank" rel="noreferrer">GitHub</a> · Last reviewed 2026-09-28</p>
+        <p><a href="../../">Xinye Yang (Charlie)</a> · <a href="https://orcid.org/0009-0004-3143-4263" target="_blank" rel="noreferrer">ORCID</a> · <a href="https://scholar.google.com/citations?user=xEgmvx4AAAAJ" target="_blank" rel="noreferrer">Google Scholar</a> · <a href="https://github.com/Yangxinyee" target="_blank" rel="noreferrer">GitHub</a> · Last reviewed 2026-12-18</p>
     </footer>
 </main>
 </body>
