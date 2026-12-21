@@ -1,0 +1,173 @@
+%-------------------------
+% Xinye Yang -- CV (Jake's Resume layout)
+% Build: pdflatex Yang_Xinye_CV.tex  ->  copy to ../Yang_Xinye_CV.pdf
+%-------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumePub}[1]{\item\small{#1}\vspace{-3pt}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={\textbullet}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\me}{\underline{Xinye Yang}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Xinye Yang} \\ \vspace{1pt}
+    \small Seattle, WA $|$ +1-401-499-3747 $|$
+    \href{mailto:yangxinye2001@gmail.com}{\underline{Email}} $|$
+    \href{https://www.linkedin.com/in/xinye-charlie-yang-939674286/}{\underline{LinkedIn}} $|$
+    \href{https://scholar.google.com/citations?user=xEgmvx4AAAAJ&hl=en}{\underline{GScholar}} $|$
+    \href{https://github.com/Yangxinyee}{\underline{GitHub}} $|$
+    \href{https://yangxinyee.github.io}{\underline{Website}}
+\end{center}
+\vspace{-6pt}
+\begin{center}
+\small Software engineer at AWS Kiro building \textbf{agentic AI} developer tools end-to-end --- LLM context/memory systems, \textbf{multi-agent orchestration} and automation frameworks, \textbf{inference optimization and model serving}, and full-stack product engineering. Part-time researcher at CU Anschutz on \textbf{reliable clinical AI}: EHR data infrastructure, patient world models and medical imaging AI.
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Brown University}{Providence, RI}
+      {Master of Science in Computer Science (GPA: 4.0/4.0, straight A's)}{Sep. 2024 -- May 2026}
+      \resumeItemListStart
+        \resumeItem{Courses: Software Engineering, Database Systems, Multi-Agent Systems, Self-Supervised Learning, etc.}
+      \resumeItemListEnd
+    \resumeSubheading
+      {University of Science and Technology Beijing}{Beijing, China}
+      {Bachelor of Engineering in Artificial Intelligence (GPA: 3.83/4.0)}{Sep. 2020 -- Jun. 2024}
+      \resumeItemListStart
+        \resumeItem{Courses: Algorithms and Data Structures, Operating Systems, Computer Networks, Linear Algebra, etc.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Software Development Engineer}{Jul. 2026 -- Present}
+      {Amazon Web Services (AWS) $|$ Agentic AI (\href{https://kiro.dev/}{\underline{\textbf{Kiro}}}) Team}{Seattle, WA}
+      \resumeItemListStart
+        \resumeItem{\textbf{Design an AI automation framework for agent-driven workflows}, standardizing multi-step \textbf{tool calling and orchestration (MCP)}, execution state management, and failure recovery to make long-running agent sessions reliable and observable.}
+        \resumeItem{\textbf{Evolve LLM context and memory systems} (compaction, retrieval, context scheduling under token budgets), \textbf{reducing inference cost and latency} while preserving response quality for long-running developer workflows.}
+        \resumeItem{\textbf{Built CI pipelines and integration-test infrastructure} for AI features, adding \textbf{automated LLM evaluation (evals)} and regression gates that raise launch confidence and release velocity.}
+        \resumeItem{\textbf{Contributor to \href{https://github.com/kirodotdev/KiroCrew}{\underline{KiroCrew}}} (open-source \textbf{multi-agent} workspace built on \textbf{kiro-cli} and the \textbf{Agent Client Protocol (ACP)}): improved gateway-restart resilience for \textbf{persistent, checkpointed agent sessions} (message redelivery / duplicate-frame handling) and hardened \textbf{redaction and sandboxing} across WebSocket and Slack egress paths.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Research Assistant (Part-time)}{Jul. 2026 -- Present}
+      {University of Colorado Anschutz School of Medicine}{Remote}
+      \resumeItemListStart
+        \resumeItem{Built \textbf{\href{https://github.com/Yangxinyee/ehr2trace}{\underline{EHR2Trace}}}, open-source EHR infrastructure that converts hospital exports into \textbf{OMOP CDM and MEDS} with row-level lineage and \textbf{55 validation checks}; converted \textbf{846.4M events} across three clinical datasets and detected all 28 injected faults; released on \textbf{PyPI} (v0.8.0).}
+        \resumeItem{Research \textbf{patient world models and clinical AI agents}: evaluated whether \textbf{Claude and Codex agents can repair a patient world model} by editing its weights, and audited reasoning gains from \textbf{weight-space programming}; all code, transcripts and outputs released.}
+        \resumeItem{Research \textbf{reliable medical imaging AI}: reliability stress testing and \textbf{decision-time routing} for chest X-ray vision--language models, and \textbf{confidence-gated cloud--edge cascade} triage (CHASE 2026; \textit{Smart Health} 2026).}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software Development Engineer Intern}{Jun. 2025 -- Aug. 2025}
+      {Amazon Web Services (AWS) $|$ Agentic AI (\href{https://kiro.dev/}{\underline{\textbf{Kiro}}}) Team}{Seattle, WA}
+      \resumeItemListStart
+        \resumeItem{\textbf{Designed and implemented the core distributed context compaction system} for Kiro IDE using TypeScript and Node.js, combining hierarchical recursive compression with RAG powered by Amazon S3 Vectors and OpenSearch Serverless, achieving 80--90\% compression while ensuring scalability and reliability.}
+        \resumeItem{\textbf{Drove the production launch serving 100K+ users}, improving distributed system performance and context relevance through rigorous benchmarking, strategy evaluation, and close collaboration with applied scientists.}
+        \resumeItem{\textbf{Built a full-stack distributed solution} integrating the VS Code Extension API with backend RESTful services and a vector retrieval pipeline using Bedrock Embeddings and LangChain; resolved critical UI/UX issues, \textbf{enhancing developer productivity and overall experience.}}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software and Machine Learning Engineer}{Sep. 2023 -- May 2024}
+      {Chinese Academy of Sciences, Institute of Automation}{Beijing, China}
+      \resumeItemListStart
+        \resumeItem{Developed a \textbf{real-time patient monitoring system} with \textbf{high availability} and \textbf{scalable architecture}, securing a software patent and national grant, and significantly improving ICU response speed.}
+        \resumeItem{Designed and deployed a hybrid solution combining \textbf{PyTorch-based Key Point Detection}, \textbf{Optical Flow Analysis}, and a \textbf{React web app} for \textbf{real-time data processing and visualization}, integrating \textbf{MySQL} and \textbf{MQTT} to achieve high performance and scalability.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS-----------
+\section{Publications \& Patents \normalsize{(11 publications, 54 citations --- \href{https://scholar.google.com/citations?user=xEgmvx4AAAAJ&hl=en}{\underline{Google Scholar}})}}
+  \resumeSubHeadingListStart
+    \resumePub{\textbf{SAFE-T: A Survey and Framework for Trustworthy Healthcare AI Agents in the Internet of Medical Things.} \me, Yitong Shen, Yizhu Wen, Jingzhe Zhang, Yumeng Zhang, Yiting Wang, et al. \textit{IEEE Internet of Things Journal}, 2026.}
+    \resumePub{\textbf{Can AI Agents Repair Patient World Models?} \me, Yuli Wang, Harrison Bai. \textit{arXiv:2612.13763}, 2026.}
+    \resumePub{\textbf{Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?} \me, Yuli Wang, Harrison Bai. \textit{arXiv:2611.38097}, 2026.}
+    \resumePub{\textbf{Exploratory Evaluation of Radiology Report Embeddings and Mammographic Radiomics for Post-Cryoablation Biopsy and Biopsy-Proven Ipsilateral Breast Tumor Recurrence.} Samarth Dubey, Nathan Collins, \me, Irvin Akinseye, Zhicheng Jiao, Scott Collins, et al. \textit{Clinical Breast Cancer}, 2026.}
+    \resumePub{\textbf{EHR2Trace: Auditable EHR Data Infrastructure for Patient World Models and Clinical Agents.} \me, Yuli Wang, Cheng Ting Lin, Harrison Bai. \textit{arXiv:2609.38193}, 2026.}
+    \resumePub{\textbf{Reliability Stress Tests and Decision-Time Routing for Chest X-ray Vision--Language Models.} \me, Zhusi Zhong, Scott Collins, Grayson Baird, Xuyu Wang, Zhicheng Jiao. \textit{IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies (CHASE 2026) Workshop}. \textbf{Oral.}}
+    \resumePub{\textbf{Confidence-Gated Cloud-Edge Cascade Triage via Variational Risk Minimization for Medical Imaging.} \me, Zhusi Zhong, Scott Collins, Michael Bernstein, Grayson Baird, Terrence Healey, Michael Atalay, et al. \textit{Smart Health}, 41, 100689, 2026. \textbf{Oral at CHASE 2026.}}
+    \resumePub{\textbf{U.S. Provisional Patent: An Integrated Platform for Intelligent Radiology Reporting and Evaluation.} Inventors: \me, Zhusi Zhong, Scott Collins, Michael Bernstein, Grayson Baird, Zhicheng Jiao. \textit{Filing Date: January 28, 2026.}}
+    \resumePub{\textbf{A Unified Platform for Radiology Report Generation and Clinician-Centered AI Evaluation.} Zhuoqi Ma, \me, Zach Atalay, Andrew Yang, Scott Collins, Harrison Bai, Michael Bernstein, et al. \textit{medRxiv}, 2025. \href{https://www.medrxiv.org/content/10.1101/2025.07.07.25331018v1}{\underline{[Link]}}}
+    \resumePub{\textbf{The AI Challenge: A Turing Test Pilot Study of Attendings and Residents in Identifying AI-Generated Content.} Zhuoqi Ma, \me, Zachary Atalay, Zhusi Zhong, Scott Collins, Harrison Bai, et al. \textit{Meta-Radiology}, 100199, 2025.}
+    \resumePub{\textbf{Understanding the Brain with Attention: A Survey of Transformers in Brain Sciences.} Cheng Chen, Huilin Wang, Yunqing Chen, Zihan Yin, \me, et al. \textit{Brain-X}, 1(3), e29, 2023.}
+    \resumePub{\textbf{Optimization of CNN for Diagnosis on Lung Disease by Lung Segmentation and Rib Suppression.} \me, Yuhang Liu, Zhiwei Lin, Lingyu Zhong, Teoh Teik Toe. \textit{2022 15th International Symposium on Computational Intelligence and Design (ISCID)}, pp. 254--259, IEEE, 2022.}
+  \resumeSubHeadingListEnd
+
+%-----------SERVICE-----------
+\section{Service}
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Journal Reviewer} (33 manuscripts, 9 journals): IEEE Internet of Things Journal, IEEE Transactions on Biomedical Engineering, ACM Transactions on Computing for Healthcare, Quantitative Imaging in Medicine and Surgery, Computerized Medical Imaging and Graphics, BMC Medical Imaging, etc. \\
+     \textbf{Volunteer}: IEEE/ACM CHASE 2026
+    }}
+  \end{itemize}
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, JavaScript, Python, Java, C/C++, Go, SQL, HTML/CSS} \\
+     \textbf{AI \& LLM Systems}{: LLM inference optimization (SGLang), model serving \& routing, RAG, vector search, multi-agent systems, agent orchestration (LangChain, LangGraph, CrewAI, MCP, ACP), tool calling / function calling, context engineering, prompt engineering, LLM evals, fine-tuning, PyTorch, TensorFlow} \\
+     \textbf{Clinical Data \& Imaging}{: OMOP CDM, MEDS, MIMIC-IV, DICOM/NIfTI, medical vision--language models, radiomics} \\
+     \textbf{Cloud \& Infrastructure}{: AWS (Bedrock, S3 Vectors, OpenSearch Serverless), Docker, CI/CD (GitHub Actions), microservices, distributed systems, observability, performance profiling, Linux, Git} \\
+     \textbf{Frameworks}{: React, Vue, Node.js, Flask, FastAPI, SpringBoot, MySQL, PostgreSQL, Redis}
+    }}
+ \end{itemize}
+
+\end{document}
